@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<!-- 机械制造装备题库 v1.0 · 单文件产物 · 由 tools/build.py 生成，请勿直接编辑 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16368f">
+  <meta name="description" content="机械制造装备题库（第一至四章）分章练习：选择题、判断题、填空题、简答题，答错可重做，进度保存在本机。">
+  <title>机械制造装备题库 · 分章练习</title>
+  <style>
+/* 机械制造装备题库 · 样式 */
+:root {
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --ink: #12203a;
+  --muted: #5d6d84;
+  --line: #e3e9f2;
+  --brand: #1d4ed8;
+  --brand-deep: #16368f;
+  --teal: #0f766e;
+  --amber: #d97706;
+  --ok: #15803d;
+  --ok-bg: #ecfdf5;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(15, 27, 45, 0.04), 0 10px 28px rgba(15, 27, 45, 0.06);
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 560px at 8% -8%, #e7efff 0%, rgba(231, 239, 255, 0) 62%),
+    radial-gradient(900px 520px at 100% 0%, #e6f7f4 0%, rgba(230, 247, 244, 0) 58%),
+    var(--bg);
+  line-height: 1.6;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--brand); }
+[hidden] { display: none !important; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.i {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: -0.16em;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.35);
+  outline-offset: 2px;
+}
+
+/* ---------------- 顶栏 ---------------- */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(250, 252, 255, 0.86);
+  backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid rgba(227, 233, 242, 0.9);
+}
+
+.topbar-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(140deg, #16368f, #1d4ed8 62%, #0f766e 140%);
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.24);
+  flex: none;
+}
+
+.brand-mark .i { width: 20px; height: 20px; }
+
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.brand-text b { font-size: 15px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-text small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #43536b;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.icon-btn:hover { background: #eef3fb; border-color: var(--line); }
+
+#topbar .icon-btn:last-child { margin-left: auto; }
+
+/* ---------------- 视图 ---------------- */
+.view { display: none; padding: 26px 20px 60px; }
+.view.active { display: block; }
+
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+/* ---------------- 首页 ---------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 34px;
+  border-radius: 26px;
+  color: #fff;
+  background: linear-gradient(135deg, #122c74 0%, #1d4ed8 56%, #0f766e 150%);
+  box-shadow: 0 20px 46px rgba(22, 54, 143, 0.24);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: linear-gradient(120deg, #000 10%, transparent 72%);
+  mask-image: linear-gradient(120deg, #000 10%, transparent 72%);
+  pointer-events: none;
+}
+
+.hero-main { position: relative; z-index: 1; min-width: 0; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #c3d4ff;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 8px 0 8px;
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.hero-sub { margin: 0; color: #d9e4ff; font-size: 14.5px; line-height: 1.75; max-width: 38em; }
+
+.hero-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
+
+.hero-stats span { font-size: 12.5px; color: #c9d8ff; }
+.hero-stats b { font-size: 23px; color: #fff; margin-right: 3px; font-variant-numeric: tabular-nums; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+.hero-ring { position: relative; width: 134px; height: 134px; flex: none; }
+.hero-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 10; }
+.ring-fg { fill: none; stroke: #fbbf24; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.7s ease; }
+.ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ring-label b { font-size: 27px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ring-label span { margin-top: 3px; font-size: 11px; letter-spacing: 0.1em; color: #c9d8ff; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 30px 2px 12px;
+}
+
+.section-head h2 { margin: 0; font-size: 18px; letter-spacing: 0.01em; }
+.section-head span { font-size: 12.5px; color: var(--muted); }
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chapter-card {
+  --c: #2563eb;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 18px 20px 16px 22px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.chapter-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 4px;
+  background: var(--c);
+  border-radius: 0 4px 4px 0;
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+  border-color: #c6d5f8;
+  box-shadow: 0 16px 36px rgba(22, 54, 143, 0.12);
+}
+
+.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cc-no { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--c); }
+.cc-pill { font-size: 11px; color: var(--muted); background: #f1f5fb; padding: 3px 9px; border-radius: 99px; }
+.cc-title { margin: 2px 0 0; font-size: 18px; line-height: 1.4; }
+.cc-meta { font-size: 12px; color: var(--muted); }
+.cc-bar { height: 6px; margin-top: 6px; border-radius: 99px; background: #eef2f8; overflow: hidden; }
+.cc-bar i { display: block; height: 100%; border-radius: 99px; background: var(--c); transition: width 0.4s ease; }
+.cc-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.wrong-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px 18px;
+  text-align: left;
+  background: #fffdf7;
+  border: 1px solid #f4e3bf;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.wrong-banner:hover { border-color: #e8c97e; transform: translateY(-1px); }
+.wb-ico {
+  width: 42px; height: 42px; border-radius: 12px; flex: none;
+  display: grid; place-items: center;
+  background: #fef3c7; color: #92400e;
+}
+.wb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.wb-main b { font-size: 15px; }
+.wb-main small { font-size: 12px; color: var(--muted); }
+.wb-count { font-size: 24px; font-weight: 700; color: #92400e; font-variant-numeric: tabular-nums; }
+.wrong-banner .i:last-child { color: #b45309; }
+
+.home-note {
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px dashed #ccd8ea;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.home-note b { color: #33415a; }
+.storage-warn {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 13px;
+}
+
+/* ---------------- 章节页 ---------------- */
+.chapter-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.chapter-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--c, #2563eb), rgba(255, 255, 255, 0));
+}
+.chapter-hero .eyebrow { color: var(--c, #2563eb); }
+.chapter-hero h1 { margin: 6px 0 4px; font-size: 25px; line-height: 1.35; }
+.chapter-hero p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.chapter-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.bar { flex: 1; min-width: 160px; height: 8px; border-radius: 99px; background: #eef2f8; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1d4ed8, #0f766e); transition: width 0.4s ease; }
+.chapter-progress span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.chapter-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 22px 2px 4px; }
+.chapter-tools h2 { margin: 0; font-size: 16px; }
+.chapter-tools small { color: var(--muted); font-size: 12px; }
+
+.seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+.seg button {
+  min-height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.seg button.on { background: #eef4ff; color: var(--brand); }
+
+.type-list { margin-top: 8px; }
+
+.type-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 18px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 1px rgba(15, 27, 45, 0.02);
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.type-row:hover {
+  border-color: #c6d5f8;
+  transform: translateX(2px);
+  box-shadow: 0 8px 20px rgba(22, 54, 143, 0.07);
+}
+.type-ico {
+  width: 44px; height: 44px; border-radius: 12px; flex: none;
+  display: grid; place-items: center;
+  background: #eef4ff; color: #1d4ed8;
+}
+.type-ico.tf { background: #e8f7f3; color: #0f766e; }
+.type-ico.fill { background: #fef3e7; color: #b45309; }
+.type-ico.short { background: #eef0ff; color: #4f46e5; }
+.type-ico .i { width: 21px; height: 21px; }
+.type-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.type-main b { font-size: 15.5px; }
+.type-main small { font-size: 12px; color: var(--muted); }
+.type-stat { text-align: right; min-width: 72px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.type-stat b { display: block; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.type-chev { color: #a5b2c6; flex: none; }
+
+.cta-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+
+.big-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 18px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(120deg, #16368f, #1d4ed8);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.22);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.big-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(29, 78, 216, 0.28); }
+.big-cta .i { width: 22px; height: 22px; }
+.big-cta span { display: flex; flex-direction: column; line-height: 1.35; }
+.big-cta b { font-size: 15px; }
+.big-cta small { font-size: 11.5px; color: #c9d8ff; }
+
+.wrong-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 18px;
+  text-align: left;
+  border: 1px solid #f0dfb6;
+  border-radius: 16px;
+  background: #fffdf7;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.wrong-cta:hover { border-color: #e6c77a; transform: translateY(-2px); }
+.wrong-cta .i { color: #b45309; width: 22px; height: 22px; }
+.wrong-cta span { display: flex; flex-direction: column; line-height: 1.35; }
+.wrong-cta b { font-size: 15px; }
+.wrong-cta small { font-size: 11.5px; color: var(--muted); }
+
+.chapter-note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f3f7ff;
+  border: 1px solid #dce7fb;
+  color: #40506a;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+/* ---------------- 练习页 ---------------- */
+#view-practice.active { max-width: 880px; margin: 0 auto; padding: 18px 20px 0; }
+.practice-shell { padding-bottom: 8px; }
+
+.practice-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.qmeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #eef4ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip.teal { background: #e8f7f3; color: #0f766e; }
+.chip.amber { background: #fef3e7; color: #b45309; }
+.chip.violet { background: #eef0ff; color: #4f46e5; }
+.chip.plain { background: #f1f5fb; color: var(--muted); font-weight: 500; }
+.qno { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.practice-progress { height: 5px; border-radius: 99px; background: #e6ecf6; overflow: hidden; margin-bottom: 14px; }
+.practice-progress i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1d4ed8, #0f766e); transition: width 0.25s ease; }
+
+.qcard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px 28px 22px;
+  box-shadow: var(--shadow);
+  min-height: 300px;
+}
+
+.qcard .qmeta { margin-bottom: 14px; }
+.stem { margin: 0; font-size: 20px; line-height: 1.8; font-weight: 600; letter-spacing: 0.005em; }
+
+.opts { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  text-align: left;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 15.5px;
+  line-height: 1.65;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.opt:hover { border-color: #9db6f2; background: #f8faff; }
+.opt .key {
+  width: 28px; height: 28px; border-radius: 9px; flex: none;
+  display: grid; place-items: center;
+  background: #f1f5fb; color: #5b6b82;
+  font-size: 13px; font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.opt-text { flex: 1; padding-top: 2px; min-width: 0; }
+.opt .mark { width: 22px; flex: none; display: grid; place-items: center; padding-top: 3px; color: var(--ok); }
+.opt .mark .i { width: 20px; height: 20px; }
+.opt.selected { border-color: var(--brand); background: #f2f6ff; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08); }
+.opt.selected .key { background: var(--brand); color: #fff; }
+.opt.correct { border-color: #34c38f; background: var(--ok-bg); }
+.opt.correct .key { background: var(--ok); color: #fff; }
+.opt.wrong { border-color: #ef8a8a; background: var(--bad-bg); }
+.opt.wrong .key { background: var(--bad); color: #fff; }
+.opt.wrong .mark { color: var(--bad); }
+.opt.dim { opacity: 0.55; }
+.opt:disabled { cursor: default; }
+
+.tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.tf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.tf-btn .big { font-size: 26px; line-height: 1; font-weight: 400; }
+.tf-btn:hover { border-color: #9db6f2; background: #f8faff; }
+.tf-btn.selected { border-color: var(--brand); background: #f2f6ff; }
+.tf-btn.correct { border-color: #34c38f; background: var(--ok-bg); color: #14532d; }
+.tf-btn.wrong { border-color: #ef8a8a; background: var(--bad-bg); color: #7f1d1d; }
+.tf-btn:disabled { cursor: default; }
+
+.fill-stem { margin-top: 16px; font-size: 19px; line-height: 2.55; }
+.blank-input {
+  display: inline-block;
+  min-width: 3.5em;
+  max-width: 100%;
+  margin: 0 3px;
+  padding: 1px 8px 3px;
+  border: 0;
+  border-bottom: 2px solid #94a3b8;
+  border-radius: 6px 6px 0 0;
+  background: #f8fafc;
+  color: var(--brand-deep);
+  font-size: 0.95em;
+  text-align: center;
+}
+.blank-input:focus { outline: none; border-bottom-color: var(--brand); background: #eef4ff; }
+.blank-input::placeholder { color: #9aa8bd; font-size: 0.9em; }
+.blank-input.ok { border-bottom-color: #16a34a; background: var(--ok-bg); color: var(--ok); }
+.blank-input.bad { border-bottom-color: #dc2626; background: var(--bad-bg); color: var(--bad); }
+.fill-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.sym-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.sym-bar button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #43536b;
+  font-size: 14px;
+}
+.sym-bar button:hover { border-color: var(--brand); color: var(--brand); }
+.sym-hint { font-size: 12px; color: var(--muted); margin-left: 2px; }
+
+.short-wrap { margin-top: 16px; }
+.short-note {
+  width: 100%;
+  min-height: 112px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfcfe;
+  font-size: 15px;
+  line-height: 1.75;
+  resize: vertical;
+}
+.short-note:focus { outline: none; border-color: #9db6f2; background: #fff; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08); }
+.short-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ref-answer {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px dashed #b9c8e4;
+  border-radius: 14px;
+  background: #f7faff;
+  color: #22324a;
+  font-size: 15px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+.ref-answer b { display: block; margin-bottom: 6px; font-size: 11.5px; letter-spacing: 0.12em; color: var(--brand); }
+.self-rate { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+.feedback {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.feedback.ok { background: var(--ok-bg); border-color: #bbf7d0; color: #14532d; }
+.feedback.bad { background: var(--bad-bg); border-color: #fecaca; color: #7f1d1d; }
+.feedback.info { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+.fb-title { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
+.fb-title .i { width: 18px; height: 18px; }
+.ans-line { margin-top: 5px; }
+.ans-line b { color: #111827; }
+.blank-res {
+  display: inline-block;
+  margin: 4px 8px 0 0;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  background: rgba(0, 0, 0, 0.04);
+}
+.blank-res.ok { color: var(--ok); background: #dcfce7; }
+.blank-res.bad { color: var(--bad); background: #fee2e2; }
+.feedback .btn { margin-top: 10px; }
+
+.practice-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(244, 247, 252, 0), var(--bg) 42%);
+}
+.practice-actions .btn.primary { margin-left: auto; }
+
+/* ---------------- 通用按钮 ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn .i { width: 17px; height: 17px; }
+.btn.primary { background: var(--brand); color: #fff; box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22); }
+.btn.primary:hover { background: #1a45c0; }
+.btn.ghost { border-color: var(--line); background: #fff; }
+.btn.ghost:hover { border-color: #b9c8e4; background: #f8faff; }
+.btn.light { background: #fff; color: var(--brand-deep); box-shadow: 0 8px 18px rgba(9, 24, 66, 0.18); }
+.btn.glass { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.34); color: #fff; }
+.btn.glass:hover { background: rgba(255, 255, 255, 0.18); }
+.btn.ok { background: var(--teal); color: #fff; }
+.btn.warn { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+.btn.danger { color: var(--bad); border-color: #fecaca; background: #fff; }
+.btn.sm { min-height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 9px; }
+
+/* ---------------- 小结 ---------------- */
+#view-summary.active { max-width: 880px; margin: 0 auto; }
+.summary-hero {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  padding: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.score-ring { position: relative; width: 118px; height: 118px; flex: none; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring .ring-bg { stroke: #e8eef8; }
+.score-ring .ring-fg { stroke: var(--brand); }
+.score-ring .ring-label b { font-size: 26px; color: var(--ink); }
+.score-ring .ring-label span { color: var(--muted); }
+.score-meta { flex: 1; min-width: 200px; }
+.score-meta h2 { margin: 0 0 4px; font-size: 22px; }
+.score-meta p { margin: 0; color: var(--muted); font-size: 13px; }
+.score-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.stat { padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.stat b { display: block; font-size: 21px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.summary-section { margin-top: 22px; }
+.summary-section h3 { margin: 0 2px 10px; font-size: 15px; }
+
+.sum-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-top: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.sum-item .num {
+  width: 26px; height: 26px; border-radius: 8px; flex: none;
+  display: grid; place-items: center;
+  background: #f1f5fb; color: #5b6b82;
+  font-size: 12px; font-weight: 700;
+}
+.sum-item .txt { flex: 1; min-width: 0; font-size: 14px; line-height: 1.65; }
+.sum-item .txt small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.badge.ok { background: #dcfce7; color: var(--ok); }
+.badge.warn { background: #fef3c7; color: #92400e; }
+
+.summary-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px dashed #cfd9e8;
+  border-radius: 18px;
+}
+.empty b { display: block; margin-bottom: 6px; color: var(--ink); font-size: 16px; }
+
+/* ---------------- 错题本 ---------------- */
+#view-wrong.active { max-width: 920px; margin: 0 auto; }
+.wrong-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.wrong-head h1 { margin: 0 0 4px; font-size: 25px; }
+.wrong-head p { margin: 0; color: var(--muted); font-size: 13px; }
+.wrong-head .btn { flex: none; }
+
+.filter-row { display: flex; gap: 7px; flex-wrap: wrap; margin: 16px 0 6px; }
+.chip-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.chip-btn.on { border-color: #b9cdf7; background: #eef4ff; color: var(--brand); font-weight: 600; }
+
+.wrong-item {
+  padding: 15px 17px;
+  margin-top: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 1px rgba(15, 27, 45, 0.02);
+}
+.wi-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.wi-count { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.wi-stem { margin: 9px 0 10px; font-size: 14.5px; line-height: 1.7; }
+.wi-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------------- 抽屉 / 弹层 ---------------- */
+.drawer-root { position: fixed; inset: 0; z-index: 60; display: none; }
+.drawer-root.open { display: block; }
+.drawer-mask { position: absolute; inset: 0; background: rgba(15, 27, 45, 0.42); animation: fade 0.18s ease; }
+.drawer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -12px 0 40px rgba(15, 27, 45, 0.18);
+  animation: slideIn 0.2s ease;
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.drawer-head b { font-size: 15px; }
+.nav-grid {
+  flex: 1;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 8px;
+  padding: 16px;
+  align-content: start;
+}
+.nav-btn {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #43536b;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.nav-btn.ok { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok); }
+.nav-btn.bad { background: var(--bad-bg); border-color: #fecaca; color: var(--bad); }
+.nav-btn.current { outline: 2px solid var(--brand); outline-offset: 1px; }
+.drawer-foot { display: flex; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: #cbd5e1; }
+.dot.ok { background: #22c55e; }
+.dot.bad { background: #ef4444; }
+
+.modal-root { position: fixed; inset: 0; z-index: 70; display: none; padding: 20px; overflow: auto; }
+.modal-root.open { display: grid; place-items: center; }
+.modal-mask { position: fixed; inset: 0; background: rgba(15, 27, 45, 0.46); animation: fade 0.18s ease; }
+.modal {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 100%);
+  max-height: min(88vh, 820px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(15, 27, 45, 0.3);
+  animation: pop 0.18s ease;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.modal-head b { font-size: 15px; }
+.modal-body { padding: 4px 22px 22px; overflow: auto; color: #33415a; font-size: 14px; line-height: 1.8; }
+.modal-body h3 { margin: 18px 0 5px; color: var(--ink); font-size: 14.5px; }
+.modal-body p { margin: 0; }
+.kbd-list { margin: 4px 0 0; padding-left: 18px; }
+.kbd-list li { margin: 3px 0; }
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid #d6deea;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  text-align: center;
+}
+.modal-danger { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.modal-danger small { color: var(--muted); font-size: 11.5px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  z-index: 90;
+  max-width: min(82vw, 520px);
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #0f1b2d;
+  color: #fff;
+  font-size: 13.5px;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------------- 动效 ---------------- */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(22px); opacity: 0.4; } to { transform: translateX(0); opacity: 1; } }
+@keyframes pop { from { transform: scale(0.97); opacity: 0.5; } to { transform: scale(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 760px) {
+  .topbar-inner { padding: 9px 14px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-text b { font-size: 14px; }
+  .view { padding: 16px 14px 44px; }
+  #view-practice.active, #view-summary.active, #view-wrong.active { padding-left: 14px; padding-right: 14px; }
+
+  .hero { grid-template-columns: 1fr; gap: 18px; padding: 24px 22px; border-radius: 20px; }
+  .hero h1 { font-size: 30px; }
+  .hero-ring { display: none; }
+  .hero-stats { gap: 16px; margin-top: 16px; }
+  .hero-stats b { font-size: 20px; }
+  .hero-actions .btn { flex: 1; }
+
+  .chapter-grid { grid-template-columns: 1fr; gap: 10px; }
+  .chapter-card { padding: 16px 16px 14px 18px; }
+  .cc-title { font-size: 16.5px; }
+
+  .chapter-hero { padding: 18px 18px; }
+  .chapter-hero h1 { font-size: 21px; }
+  .chapter-tools { margin-top: 18px; }
+  .type-row { padding: 13px 14px; gap: 11px; }
+  .type-ico { width: 40px; height: 40px; }
+  .type-stat { min-width: 60px; }
+  .cta-row { grid-template-columns: 1fr; }
+
+  .qcard { padding: 18px 16px 16px; border-radius: 18px; min-height: 0; }
+  .stem { font-size: 17.5px; line-height: 1.85; }
+  .opt { font-size: 15px; padding: 12px 13px; }
+  .tf-row { gap: 10px; }
+  .tf-btn { padding: 17px 10px; font-size: 16px; }
+  .fill-stem { font-size: 17px; line-height: 2.7; }
+  .practice-actions { padding-top: 12px; }
+  .practice-actions .btn { flex: 1; padding: 0 10px; }
+  .practice-actions .btn.primary { flex: 1.2; margin-left: 0; }
+
+  .summary-hero { padding: 20px; gap: 18px; }
+  .score-ring { width: 96px; height: 96px; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-grid .stat:last-child { grid-column: span 2; }
+
+  .wrong-head h1 { font-size: 22px; }
+  .drawer { width: 100%; }
+}
+</style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"/>
+      <path d="M8 7h8M8 11h6"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.6-1.5 1.2-1.5 2.3"/><path d="M12 17.2h.01"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 6.1"/><path d="M20 4v7h-7"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/>
+      <rect x="4" y="14" width="6" height="6" rx="1.4"/><rect x="14" y="14" width="6" height="6" rx="1.4"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24">
+      <path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20Z"/><path d="M13.5 7 17 10.5"/>
+    </symbol>
+    <symbol id="i-lines" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5a3 3 0 0 0 3 3M16 5h3a3 3 0 0 1-3 3M12 12v4M9 20h6M10 20v-2h4v2"/>
+    </symbol>
+  </svg>
+
+  <header id="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn" id="btn-back" data-action="back" aria-label="返回" hidden>
+        <svg class="i"><use href="#i-arrow-left"/></svg>
+      </button>
+      <div class="brand">
+        <span class="brand-mark"><svg class="i"><use href="#i-book"/></svg></span>
+        <div class="brand-text">
+          <b id="topbar-title">机械制造装备题库</b>
+          <small id="topbar-sub">第 1–4 章 · 260 题</small>
+        </div>
+      </div>
+      <button class="icon-btn" data-action="help" aria-label="使用说明" title="使用说明">
+        <svg class="i"><use href="#i-help"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="view-home" class="view"></section>
+    <section id="view-chapter" class="view"></section>
+    <section id="view-practice" class="view"></section>
+    <section id="view-summary" class="view"></section>
+    <section id="view-wrong" class="view"></section>
+  </main>
+
+  <div id="drawer-root" class="drawer-root" aria-hidden="true">
+    <div class="drawer-mask" data-action="drawer-close"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="题目导航">
+      <header class="drawer-head">
+        <b>题目导航</b>
+        <button class="icon-btn" data-action="drawer-close" aria-label="关闭">
+          <svg class="i"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="nav-grid" id="nav-grid"></div>
+      <footer class="drawer-foot">
+        <span><i class="dot ok"></i>答对</span>
+        <span><i class="dot bad"></i>答错</span>
+        <span><i class="dot"></i>未做</span>
+      </footer>
+    </aside>
+  </div>
+
+  <div id="help-modal" class="modal-root" aria-hidden="true">
+    <div class="modal-mask" data-action="help-close"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="使用说明">
+      <header class="modal-head">
+        <b>使用说明</b>
+        <button class="icon-btn" data-action="help-close" aria-label="关闭">
+          <svg class="i"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <h3>怎么练</h3>
+        <p>在首页选择章节，再选题型或「综合练习」。选择题、判断题点选即判；填空题逐空判定；简答题对照参考答案后自评。</p>
+        <h3>答错了怎么办</h3>
+        <p>判错后会出现「重做本题」，可以立即重填；首次答错会记入错题本，订正后仍保留记录，可手动移出。简答题自评「还需复习」也会进入错题本。</p>
+        <h3>进度存在哪里</h3>
+        <p>练习进度、错题和上次位置保存在本机浏览器（localStorage），不上传服务器。换设备或清理浏览器数据后进度不会保留。</p>
+        <h3>键盘快捷键</h3>
+        <ul class="kbd-list">
+          <li><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd> 选择选项</li>
+          <li><kbd>T</kbd> / <kbd>F</kbd> 判断题（√ / ×）</li>
+          <li><kbd>Enter</kbd> 提交填空 / 下一题</li>
+          <li><kbd>R</kbd> 答错后重做本题</li>
+        </ul>
+        <h3>题库来源</h3>
+        <p>依据《机械制造装备 第 4 版》（黄鹤汀）课件编制的题库，第一至四章，共 260 题；答案以原题库为准。</p>
+        <div class="modal-danger">
+          <button class="btn ghost danger" data-action="reset-all">
+            <svg class="i"><use href="#i-trash"/></svg> 重置全部进度
+          </button>
+          <small>会清空所有答题记录与错题本，不可恢复。</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* 机械制造装备题库 · 题库数据
+ * 由 tools/extract.py 从 PDF 自动生成，请勿手改。
+ */
+window.JX_DATA = {"meta":{"title":"机械制造装备题库","subtitle":"第一至四章 · 共 260 题","source":"《机械制造装备 第4版》（黄鹤汀）课件","note":"题库依据课程课件编写；答案以原题库为准，仅供课程复习使用。","version":"1.0","total":260,"chapters":4,"types":[{"key":"choice","label":"选择题"},{"key":"tf","label":"判断题"},{"key":"fill","label":"填空题"},{"key":"short","label":"简答题"}],"generatedAt":"2026-11-30 20:43"},"chapters":[{"id":"ch1","no":1,"title":"金属切削机床","groups":{"choice":[{"id":"ch1-c-01","no":1,"type":"choice","stem":"我国金属切削机床按其加工性质和所用刀具进行分类，共分为（ ）类。","options":["9","10","11","12"],"answer":2,"answerLetter":"C"},{"id":"ch1-c-02","no":2,"type":"choice","stem":"齿轮加工机床的类代号是（ ）。","options":["M","Y","S","X"],"answer":1,"answerLetter":"B"},{"id":"ch1-c-03","no":3,"type":"choice","stem":"为加工某一特定工件的一定工序而专门设计的机床称为（ ）。","options":["通用机床","专门化机床","半自动机床","专用机床"],"answer":3,"answerLetter":"D"},{"id":"ch1-c-04","no":4,"type":"choice","stem":"重型机床的质量界限为（ ）。","options":["10t","20t","30t","100t"],"answer":2,"answerLetter":"C"},{"id":"ch1-c-05","no":5,"type":"choice","stem":"机床型号中，通用机床重大改进顺序号自A 开始依次选用，但不得选用（ ）。","options":["A 和B","B 和C","X 和Y","I 和O"],"answer":3,"answerLetter":"D"},{"id":"ch1-c-06","no":6,"type":"choice","stem":"卧式车床的主参数是（ ）。","options":["床身上最大工件回转直径","刀架上最大回转直径","最大工件长度","主轴孔径"],"answer":0,"answerLetter":"A"},{"id":"ch1-c-07","no":7,"type":"choice","stem":"任何一个表面都可以看作是一条线沿另一条线运动的轨迹，这两条线中前者称为母线，后者称为（ ）。","options":["发生线","导线","成形线","轨迹线"],"answer":1,"answerLetter":"B"},{"id":"ch1-c-08","no":8,"type":"choice","stem":"用成形法形成发生线时，所需要的成形运动是（ ）。","options":["一个独立成形运动","两个独立成形运动","不需要专门的成形运动","一个复合成形运动"],"answer":2,"answerLetter":"C"},{"id":"ch1-c-09","no":9,"type":"choice","stem":"用展成法形成发生线时，需要一个复合的成形运动，这个运动称为（ ）。","options":["轨迹运动","相切运动","分度运动","展成运动"],"answer":3,"answerLetter":"D"},{"id":"ch1-c-10","no":10,"type":"choice","stem":"下列运动中，不属于表面成形运动的是（ ）。","options":["主运动","进给运动","分度运动","展成运动"],"answer":2,"answerLetter":"C"},{"id":"ch1-c-11","no":11,"type":"choice","stem":"把运动源和执行件联系起来的传动链称为（ ）。","options":["外联系传动链","内联系传动链","定比传动链","复合传动链"],"answer":0,"answerLetter":"A"},{"id":"ch1-c-12","no":12,"type":"choice","stem":"内联系传动链传动比的准确程度直接影响被加工表面的（ ）。","options":["尺寸精度","位置精度","表面粗糙度","形状精度"],"answer":3,"answerLetter":"D"},{"id":"ch1-c-13","no":13,"type":"choice","stem":"CA6140A 型卧式车床主轴正转时实际可获得（ ）级不同转速。","options":["12","18","24","30"],"answer":2,"answerLetter":"C"},{"id":"ch1-c-14","no":14,"type":"choice","stem":"CA6140A 型车床的丝杠导程Ph 丝为（ ）mm。","options":["6","12","8","4"],"answer":1,"answerLetter":"B"},{"id":"ch1-c-15","no":15,"type":"choice","stem":"CA6140A 型车床可车削米制、寸制、模数制和径节制四种标准螺纹，下列不属于这四种标准螺纹的是（ ）。","options":["米制螺纹","寸制螺纹","模数制螺纹","矩形螺纹"],"answer":3,"answerLetter":"D"},{"id":"ch1-c-16","no":16,"type":"choice","stem":"车削米制螺纹时，机床能车削的螺纹最大导程为（ ）mm。","options":["6","12","24","48"],"answer":1,"answerLetter":"B"},{"id":"ch1-c-17","no":17,"type":"choice","stem":"车削米制螺纹时，进给箱中传动比成等差级数排列的变速机构称为基本螺距机构，简称基本组；传动比成倍数关系排列的变速机构称为增倍机构，简称（ ）。","options":["扩大组","低速组","增倍组","高速组"],"answer":2,"answerLetter":"C"},{"id":"ch1-c-18","no":18,"type":"choice","stem":"下列工件中，插齿机不能加工的是（ ）。","options":["内啮合圆柱齿轮","蜗轮","多联齿轮","齿条"],"answer":1,"answerLetter":"B"},{"id":"ch1-c-19","no":19,"type":"choice","stem":"无心外圆磨床磨削时，工件的定位基准是（ ）。","options":["前顶尖","后顶尖","中心孔","工件被磨削的外圆表面本身"],"answer":3,"answerLetter":"D"},{"id":"ch1-c-20","no":20,"type":"choice","stem":"数控机床一般由信息载体、数控装置、伺服系统和（ ）四部分组成。","options":["机床本体","刀库","冷却系统","检测装置"],"answer":0,"answerLetter":"A"}],"tf":[{"id":"ch1-t-01","no":1,"type":"tf","stem":"金属切削机床的型号按GB/T15375—2008《金属切削机床 型号编制方法》编制。","answer":true},{"id":"ch1-t-02","no":2,"type":"tf","stem":"机床按加工精度可分为普通精度级、精密级和高精度级三种。","answer":true},{"id":"ch1-t-03","no":3,"type":"tf","stem":"重型机床的质量界限为30t。","answer":true},{"id":"ch1-t-04","no":4,"type":"tf","stem":"主运动是切除工件上被切削层，使之转变为切屑的主要运动。","answer":true},{"id":"ch1-t-05","no":5,"type":"tf","stem":"用轨迹法形成发生线需要两个独立的成形运动。","answer":false},{"id":"ch1-t-06","no":6,"type":"tf","stem":"用成形法形成发生线不需要专门的成形运动。","answer":true},{"id":"ch1-t-07","no":7,"type":"tf","stem":"用相切法形成发生线需要两个独立的成形运动。","answer":true},{"id":"ch1-t-08","no":8,"type":"tf","stem":"分度运动属于表面成形运动。","answer":false},{"id":"ch1-t-09","no":9,"type":"tf","stem":"切入运动属于辅助运动。","answer":true},{"id":"ch1-t-10","no":10,"type":"tf","stem":"外联系传动链不要求严格的传动比关系。","answer":true},{"id":"ch1-t-11","no":11,"type":"tf","stem":"内联系传动链传动比的准确与否直接影响被加工表面的形状精度。","answer":true},{"id":"ch1-t-12","no":12,"type":"tf","stem":"CA6140A 型车床主轴反转时可获得12 级不同转速。","answer":true},{"id":"ch1-t-13","no":13,"type":"tf","stem":"车削寸制螺纹时，基本螺距机构中主动轴与从动轴的传动关系与车削米制螺纹时颠倒。","answer":true},{"id":"ch1-t-14","no":14,"type":"tf","stem":"CA6140A 型车床的机动进给运动由丝杠经溜板箱传动。","answer":false},{"id":"ch1-t-15","no":15,"type":"tf","stem":"CA6140A 型车床的横向机动进给量等于纵向机动进给量。","answer":false},{"id":"ch1-t-16","no":16,"type":"tf","stem":"万能外圆磨床工作台的纵向往复运动采用液压传动。","answer":true},{"id":"ch1-t-17","no":17,"type":"tf","stem":"滚齿加工属于展成法，滚切斜齿圆柱齿轮时需要附加运动传动链。","answer":true},{"id":"ch1-t-18","no":18,"type":"tf","stem":"插齿机能加工内、外啮合圆柱齿轮，但不能加工蜗轮。","answer":true},{"id":"ch1-t-19","no":19,"type":"tf","stem":"加工中心是带有刀库并能自动更换刀具的数控机床。","answer":true},{"id":"ch1-t-20","no":20,"type":"tf","stem":"开环控制的数控机床设有检测反馈装置，定位精度较高。","answer":false}],"fill":[{"id":"ch1-f-01","no":1,"type":"fill","stem":"金属切削机床按其加工性质和所用刀具进行分类，共分为____类。","segments":["金属切削机床按其加工性质和所用刀具进行分类，共分为","类。"],"blanks":[{"canonical":"11","accept":["11"]}],"answerText":"11"},{"id":"ch1-f-02","no":2,"type":"fill","stem":"机床的类代号用大写的____表示。","segments":["机床的类代号用大写的","表示。"],"blanks":[{"canonical":"汉语拼音字母","accept":["汉语拼音字母","拼音字母","汉语拼音"]}],"answerText":"汉语拼音字母"},{"id":"ch1-f-03","no":3,"type":"fill","stem":"机床按工艺范围可分为通用机床、____机床和____机床。","segments":["机床按工艺范围可分为通用机床、","机床和","机床。"],"blanks":[{"canonical":"专门化","accept":["专门化"]},{"canonical":"专用","accept":["专用"]}],"answerText":"专门化；专用"},{"id":"ch1-f-04","no":4,"type":"fill","stem":"机床按其加工精度可分为普通精度级、____级和____级。","segments":["机床按其加工精度可分为普通精度级、","级和","级。"],"blanks":[{"canonical":"精密","accept":["精密"]},{"canonical":"高精度","accept":["高精度"]}],"answerText":"精密；高精度"},{"id":"ch1-f-05","no":5,"type":"fill","stem":"任何一个表面都可看作一条线沿另一条线运动的轨迹，这两条线中沿其运动的那条线称为____。","segments":["任何一个表面都可看作一条线沿另一条线运动的轨迹，这两条线中沿其运动的那条线称为","。"],"blanks":[{"canonical":"导线","accept":["导线"]}],"answerText":"导线"},{"id":"ch1-f-06","no":6,"type":"fill","stem":"形成发生线的四种方法是轨迹法、成形法、____法和____法。","segments":["形成发生线的四种方法是轨迹法、成形法、","法和","法。"],"blanks":[{"canonical":"相切","accept":["相切"]},{"canonical":"展成","accept":["展成"]}],"answerText":"相切；展成"},{"id":"ch1-f-07","no":7,"type":"fill","stem":"机床必须由执行件、____和____三个基本部分组成。","segments":["机床必须由执行件、","和","三个基本部分组成。"],"blanks":[{"canonical":"运动源","accept":["运动源"]},{"canonical":"传动装置","accept":["传动装置"]}],"answerText":"运动源；传动装置"},{"id":"ch1-f-08","no":8,"type":"fill","stem":"传动链可分为外联系传动链和____传动链。","segments":["传动链可分为外联系传动链和","传动链。"],"blanks":[{"canonical":"内联系","accept":["内联系"]}],"answerText":"内联系"},{"id":"ch1-f-09","no":9,"type":"fill","stem":"CA6140A 型车床的主参数是____。","segments":["CA6140A 型车床的主参数是","。"],"blanks":[{"canonical":"床身上最大工件回转直径","accept":["床身上最大工件回转直径","最大工件回转直径"]}],"answerText":"床身上最大工件回转直径"},{"id":"ch1-f-10","no":10,"type":"fill","stem":"CA6140A 型车床能车削米制、寸制、____和径节制四种标准螺纹。","segments":["CA6140A 型车床能车削米制、寸制、","和径节制四种标准螺纹。"],"blanks":[{"canonical":"模数制","accept":["模数制"]}],"answerText":"模数制"},{"id":"ch1-f-11","no":11,"type":"fill","stem":"车削米制螺纹时，进给箱中基本螺距机构的传动比用____表示，增倍机构的传动比用____表示。","segments":["车削米制螺纹时，进给箱中基本螺距机构的传动比用","表示，增倍机构的传动比用","表示。"],"blanks":[{"canonical":"u 基","accept":["u 基","u基"]},{"canonical":"u 倍","accept":["u 倍","u倍"]}],"answerText":"u 基；u 倍"},{"id":"ch1-f-12","no":12,"type":"fill","stem":"扩大螺距机构可使车削的螺纹导程扩大____倍或____倍。","segments":["扩大螺距机构可使车削的螺纹导程扩大","倍或","倍。"],"blanks":[{"canonical":"4","accept":["4"]},{"canonical":"16","accept":["16"]}],"answerText":"4；16"},{"id":"ch1-f-13","no":13,"type":"fill","stem":"万能外圆磨床工作台的纵向往复运动、砂轮架的快速进退和自动周期进给均采用____传动。","segments":["万能外圆磨床工作台的纵向往复运动、砂轮架的快速进退和自动周期进给均采用","传动。"],"blanks":[{"canonical":"液压","accept":["液压"]}],"answerText":"液压"},{"id":"ch1-f-14","no":14,"type":"fill","stem":"无心外圆磨床的磨削方式有____磨削法和____磨削法两种。","segments":["无心外圆磨床的磨削方式有","磨削法和","磨削法两种。"],"blanks":[{"canonical":"贯穿","accept":["贯穿"]},{"canonical":"切入","accept":["切入"]}],"answerText":"贯穿；切入"},{"id":"ch1-f-15","no":15,"type":"fill","stem":"齿轮加工按轮齿形成原理可分为____法和____法两大类。","segments":["齿轮加工按轮齿形成原理可分为","法和","法两大类。"],"blanks":[{"canonical":"成形","accept":["成形"]},{"canonical":"展成","accept":["展成"]}],"answerText":"成形；展成"},{"id":"ch1-f-16","no":16,"type":"fill","stem":"滚切直齿圆柱齿轮时，滚刀的安装角δ=____。","segments":["滚切直齿圆柱齿轮时，滚刀的安装角δ=","。"],"blanks":[{"canonical":"±ω","accept":["±ω"]}],"answerText":"±ω"},{"id":"ch1-f-17","no":17,"type":"fill","stem":"数控机床一般由信息载体、数控装置、____和机床本体四部分组成。","segments":["数控机床一般由信息载体、数控装置、","和机床本体四部分组成。"],"blanks":[{"canonical":"伺服系统","accept":["伺服系统"]}],"answerText":"伺服系统"},{"id":"ch1-f-18","no":18,"type":"fill","stem":"数控机床中常用的插补运算方法有____法、数字积分法和时间分割法等。","segments":["数控机床中常用的插补运算方法有","法、数字积分法和时间分割法等。"],"blanks":[{"canonical":"逐点比较","accept":["逐点比较"]}],"answerText":"逐点比较"},{"id":"ch1-f-19","no":19,"type":"fill","stem":"加工中心带有刀库，能自动____刀具。","segments":["加工中心带有刀库，能自动","刀具。"],"blanks":[{"canonical":"更换","accept":["更换"]}],"answerText":"更换"},{"id":"ch1-f-20","no":20,"type":"fill","stem":"组合机床中有70%～90%的____部件。","segments":["组合机床中有70%～90%的","部件。"],"blanks":[{"canonical":"通用","accept":["通用"]}],"answerText":"通用"}],"short":[{"id":"ch1-s-01","no":1,"type":"short","stem":"金属切削机床按其加工性质可分为哪11 类？写出各类名称及对应的类代号。","answer":"车床（C）、钻床（Z）、镗床（T）、磨床（M）、齿轮加工机床（Y）、螺纹加工机床（S）、铣床（X）、刨插床（B）、拉床（L）、锯床（G）、其他机床（Q）。"},{"id":"ch1-s-02","no":2,"type":"short","stem":"什么是母线、导线和发生线？形成发生线有哪四种方法？各需要什么样的成形运动？","answer":"任何一个表面都可看作一条线沿另一条线运动的轨迹，这两条线称为该表面的发生线，前者称为母线，后者称为导线。四种方法：①轨迹法，需要（刀具切削刃为切削点）一个独立成形运动；②成形法，不需要专门的成形运动；③相切法，需要两个独立的成形运动；④展成法，需要一个复合成形运动（展成运动）。"},{"id":"ch1-s-03","no":3,"type":"short","stem":"什么是外联系传动链和内联系传动链？各有什么特点？","answer":"外联系传动链是把运动源和执行件联系起来的传动链，不要求严格的传动比关系，传动误差不影响成形精度；内联系传动链是联系两个执行件、保证严格传动比关系的传动链，其传动比准确与否直接影响被加工表面的形状精度。"},{"id":"ch1-s-04","no":4,"type":"short","stem":"CA6140A 型车床能车削哪四种标准螺纹？车削米制螺纹时，基本螺距机构和增倍机构的作用是什么？","answer":"能车削米制、寸制、模数制和径节制四种标准螺纹。基本螺距机构（基本组）的传动比成等差级数排列，用来变换基本螺距值；增倍机构（增倍组）的传动比成倍数关系排列，用来扩大能车削的导程种数。米制螺纹导程Ph=7u 基u 倍，其最大导程为12mm。"},{"id":"ch1-s-05","no":5,"type":"short","stem":"简述数控机床的组成，以及按伺服系统类型分类的三种控制方式。","answer":"数控机床由信息载体、数控装置、伺服系统和机床本体四部分组成。按伺服系统类型分为开环控制、闭环控制和半闭环控制三种方式。开环控制无检测反馈装置，定位精度较低；闭环控制直接检测工作台实际位移进行反馈；半闭环控制通过检测角位移间接控制，精度介于两者之间。"}]}},{"id":"ch2","no":2,"title":"金属切削机床典型部件","groups":{"choice":[{"id":"ch2-c-01","no":1,"type":"choice","stem":"主轴部件在手动或低速、空载时，其前端定位面应保证径向圆跳动、轴向圆跳动和轴向窜动等指标，这体现了主轴部件的（ ）。","options":["刚度","旋转精度","抗振性","耐磨性"],"answer":1,"answerLetter":"B"},{"id":"ch2-c-02","no":2,"type":"choice","stem":"主轴部件的刚度K=F/y，式中y 表示（ ）。","options":["载荷","轴向力","位移速度","变形量"],"answer":3,"answerLetter":"D"},{"id":"ch2-c-03","no":3,"type":"choice","stem":"连续运转时允许温升为8～10℃的主轴部件属于（ ）。","options":["高精度机床","精密机床和数控机床","普通机床","重型机床"],"answer":0,"answerLetter":"A"},{"id":"ch2-c-04","no":4,"type":"choice","stem":"NN3000K 系列双列圆柱滚子轴承的特点是（ ）。","options":["能同时承受径向和轴向载荷","只能承受轴向载荷","只能承受径向载荷","不能承受载荷"],"answer":2,"answerLetter":"C"},{"id":"ch2-c-05","no":5,"type":"choice","stem":"接触角α=25°的角接触球轴承的型号是（ ）。","options":["7000C","234400","7000AC","NN3000K"],"answer":2,"answerLetter":"C"},{"id":"ch2-c-06","no":6,"type":"choice","stem":"双向推力角接触球轴承（234400 系列）的接触角为（ ）。","options":["15°","25°","30°","60°"],"answer":3,"answerLetter":"D"},{"id":"ch2-c-07","no":7,"type":"choice","stem":"主轴轴承配置中，前轴承的精度通常应选得比后轴承（ ）。","options":["高一级","低一级","相同","不受限制"],"answer":0,"answerLetter":"A"},{"id":"ch2-c-08","no":8,"type":"choice","stem":"推力轴承采用前端定位配置时，主轴受热伸长方向朝后，主要用于（ ）。","options":["普通精度机床","高精度机床","重型机床","专用机床"],"answer":1,"answerLetter":"B"},{"id":"ch2-c-09","no":9,"type":"choice","stem":"推力轴承采用两端定位配置的典型机床是（ ）。","options":["卧式车床","万能外圆磨床","钻床","龙门刨床"],"answer":2,"answerLetter":"C"},{"id":"ch2-c-10","no":10,"type":"choice","stem":"主轴轴承采用脂润滑适用于（ ）。","options":["高速、小负荷","低速、大负荷","高速、大负荷","任意工况"],"answer":1,"answerLetter":"B"},{"id":"ch2-c-11","no":11,"type":"choice","stem":"迷宫式密封属于（ ）。","options":["接触式密封","非接触式密封","端面密封","组合密封"],"answer":1,"answerLetter":"B"},{"id":"ch2-c-12","no":12,"type":"choice","stem":"主轴材料38CrMoAlA 应进行的热处理是（ ）。","options":["调质处理","高频淬火","渗碳淬火","氮化处理"],"answer":3,"answerLetter":"D"},{"id":"ch2-c-13","no":13,"type":"choice","stem":"主轴内孔直径d 与轴径D 之比，一般应保证（ ）。","options":["d/D>0.7","d/D<0.7","d/D=1","d/D>1"],"answer":1,"answerLetter":"B"},{"id":"ch2-c-14","no":14,"type":"choice","stem":"支承件结合面的接触刚度K 可表示为（ ）。","options":["K=p/δ","K=F/y","K=mv","K=EI"],"answer":0,"answerLetter":"A"},{"id":"ch2-c-15","no":15,"type":"choice","stem":"支承件的质量往往占机床总质量的（ ）。","options":["50%以下","60%左右","80%以上","90%以上"],"answer":2,"answerLetter":"C"},{"id":"ch2-c-16","no":16,"type":"choice","stem":"刮研时每25mm×25mm 的接触点数，高精度机床要求为（ ）。","options":["6 点","8 点","10 点","12 点"],"answer":3,"answerLetter":"D"},{"id":"ch2-c-17","no":17,"type":"choice","stem":"人造花岗石支承件的阻尼为灰铸铁的（ ）。","options":["2～3 倍","5～6 倍","8～10 倍","20 倍以上"],"answer":2,"answerLetter":"C"},{"id":"ch2-c-18","no":18,"type":"choice","stem":"导轨按摩擦性质可分为（ ）。","options":["开式导轨和闭式导轨","滑动导轨和滚动导轨","主运动导轨和进给运动导轨","三角形导轨和矩形导轨"],"answer":1,"answerLetter":"B"},{"id":"ch2-c-19","no":19,"type":"choice","stem":"产生爬行的主要原因之一是（ ）。","options":["导轨间隙过大","导轨表面粗糙","摩擦副存在静动摩擦因数之差","润滑油过多"],"answer":2,"answerLetter":"C"},{"id":"ch2-c-20","no":20,"type":"choice","stem":"加工中心刀库普遍采用的选刀方式是（ ）。","options":["顺序选刀","手工选刀","随机选刀","任意选刀"],"answer":3,"answerLetter":"D"}],"tf":[{"id":"ch2-t-01","no":1,"type":"tf","stem":"主轴部件的运动精度是指主轴以工作转速旋转时，回转轴线在空间的漂移量。","answer":true},{"id":"ch2-t-02","no":2,"type":"tf","stem":"主轴部件的刚度是主轴部件抵抗外载荷变形的能力，与轴承的配置无关。","answer":false},{"id":"ch2-t-03","no":3,"type":"tf","stem":"普通机床主轴连续运转允许的温升为30～40℃。","answer":true},{"id":"ch2-t-04","no":4,"type":"tf","stem":"双列圆柱滚子轴承既能承受径向载荷，又能承受较大的轴向载荷。","answer":false},{"id":"ch2-t-05","no":5,"type":"tf","stem":"角接触球轴承7000AC 的轴向刚度比7000C 的高。","answer":true},{"id":"ch2-t-06","no":6,"type":"tf","stem":"主轴轴承前支承所受的载荷通常小于后支承。","answer":false},{"id":"ch2-t-07","no":7,"type":"tf","stem":"推力轴承采用后端定位时，主轴受热后伸长方向朝前。","answer":true},{"id":"ch2-t-08","no":8,"type":"tf","stem":"对主轴轴承进行预紧，可以消除间隙并使滚动体受力均匀。","answer":true},{"id":"ch2-t-09","no":9,"type":"tf","stem":"速度较高、工作负荷较小时，主轴轴承宜采用脂润滑。","answer":false},{"id":"ch2-t-10","no":10,"type":"tf","stem":"迷宫式密封属于非接触式密封，适用于高速主轴。","answer":true},{"id":"ch2-t-11","no":11,"type":"tf","stem":"主轴常制成头大尾小、逐级递减的空心阶梯轴。","answer":true},{"id":"ch2-t-12","no":12,"type":"tf","stem":"支承件的静刚度包括自身刚度、局部刚度和接触刚度三方面。","answer":true},{"id":"ch2-t-13","no":13,"type":"tf","stem":"截面积相同时，实心截面的抗弯、抗扭刚度大于空心截面。","answer":false},{"id":"ch2-t-14","no":14,"type":"tf","stem":"支承件采用封砂结构可以提高其抗振性。","answer":true},{"id":"ch2-t-15","no":15,"type":"tf","stem":"精密机床的支承件宜采用两次时效处理。","answer":true},{"id":"ch2-t-16","no":16,"type":"tf","stem":"凸形导轨不易积存切屑和油污，但存油能力差，适用于低速运动。","answer":true},{"id":"ch2-t-17","no":17,"type":"tf","stem":"产生爬行的主要原因之一是进给传动机构的刚度不足。","answer":true},{"id":"ch2-t-18","no":18,"type":"tf","stem":"镶钢导轨上淬火钢的耐磨性比普通铸铁导轨提高5～10 倍。","answer":true},{"id":"ch2-t-19","no":19,"type":"tf","stem":"滚动导轨的缺点是抗振性差、对脏物敏感、成本较高。","answer":true},{"id":"ch2-t-20","no":20,"type":"tf","stem":"回转刀架常用于数控车床，动力刀架可驱动刀具旋转，用于车削中心。","answer":true}],"fill":[{"id":"ch2-f-01","no":1,"type":"fill","stem":"主轴部件的基本要求有旋转精度、刚度、____、____和耐磨性。","segments":["主轴部件的基本要求有旋转精度、刚度、","、","和耐磨性。"],"blanks":[{"canonical":"抗振性","accept":["抗振性"]},{"canonical":"温升和热变形","accept":["温升和热变形","温升、热变形","热变形和温升"]}],"answerText":"抗振性；温升和热变形"},{"id":"ch2-f-02","no":2,"type":"fill","stem":"主轴部件的旋转精度包括径向圆跳动、轴向圆跳动和____。","segments":["主轴部件的旋转精度包括径向圆跳动、轴向圆跳动和","。"],"blanks":[{"canonical":"轴向窜动","accept":["轴向窜动"]}],"answerText":"轴向窜动"},{"id":"ch2-f-03","no":3,"type":"fill","stem":"NN3000K 系列为____轴承，其内圈锥孔的锥度为____。","segments":["NN3000K 系列为","轴承，其内圈锥孔的锥度为","。"],"blanks":[{"canonical":"双列圆柱滚子","accept":["双列圆柱滚子","双列圆柱滚子轴承"]},{"canonical":"1∶12","accept":["1∶12","1:12","1：12","1/12"]}],"answerText":"双列圆柱滚子；1∶12"},{"id":"ch2-f-04","no":4,"type":"fill","stem":"角接触球轴承7000C 的接触角为____，7000AC 的接触角为____。","segments":["角接触球轴承7000C 的接触角为","，7000AC 的接触角为","。"],"blanks":[{"canonical":"15°","accept":["15°","15","15度"]},{"canonical":"25°","accept":["25°","25","25度"]}],"answerText":"15°；25°"},{"id":"ch2-f-05","no":5,"type":"fill","stem":"滚动轴承的典型配置要考虑承载能力和刚度、____和____等方面的要求。","segments":["滚动轴承的典型配置要考虑承载能力和刚度、","和","等方面的要求。"],"blanks":[{"canonical":"转速","accept":["转速"]},{"canonical":"结构","accept":["结构"]}],"answerText":"转速；结构"},{"id":"ch2-f-06","no":6,"type":"fill","stem":"主轴常用45 钢，经调质处理后硬度为____，再局部高频淬硬至____。","segments":["主轴常用45 钢，经调质处理后硬度为","，再局部高频淬硬至","。"],"blanks":[{"canonical":"22～28HRC","accept":["22～28HRC","22~28HRC","22-28HRC","22~28"]},{"canonical":"50～55HRC","accept":["50～55HRC","50~55HRC","50-55HRC","50~55"]}],"answerText":"22～28HRC；50～55HRC"},{"id":"ch2-f-07","no":7,"type":"fill","stem":"支承件的静刚度包括自身刚度、____刚度和____刚度。","segments":["支承件的静刚度包括自身刚度、","刚度和","刚度。"],"blanks":[{"canonical":"局部","accept":["局部"]},{"canonical":"接触","accept":["接触"]}],"answerText":"局部；接触"},{"id":"ch2-f-08","no":8,"type":"fill","stem":"提高支承件抗振性可采用封砂结构、____结构、阻尼涂层和____等方法。","segments":["提高支承件抗振性可采用封砂结构、","结构、阻尼涂层和","等方法。"],"blanks":[{"canonical":"焊接","accept":["焊接"]},{"canonical":"环氧树脂粘结","accept":["环氧树脂粘结","环氧树脂粘接","环氧树脂"]}],"answerText":"焊接；环氧树脂粘结"},{"id":"ch2-f-09","no":9,"type":"fill","stem":"减小支承件热变形可采取散热和隔热、____温度场、采用____结构等措施。","segments":["减小支承件热变形可采取散热和隔热、","温度场、采用","结构等措施。"],"blanks":[{"canonical":"均衡","accept":["均衡"]},{"canonical":"热对称","accept":["热对称"]}],"answerText":"均衡；热对称"},{"id":"ch2-f-10","no":10,"type":"fill","stem":"导轨按受力情况可分为____导轨和____导轨。","segments":["导轨按受力情况可分为","导轨和","导轨。"],"blanks":[{"canonical":"开式","accept":["开式"]},{"canonical":"闭式","accept":["闭式"]}],"answerText":"开式；闭式"},{"id":"ch2-f-11","no":11,"type":"fill","stem":"导轨应满足的基本要求有导向精度、刚度和耐磨性、____、结构简单工艺性好。","segments":["导轨应满足的基本要求有导向精度、刚度和耐磨性、","、结构简单工艺性好。"],"blanks":[{"canonical":"低速运动平稳性","accept":["低速运动平稳性","运动平稳性","低速平稳性"]}],"answerText":"低速运动平稳性"},{"id":"ch2-f-12","no":12,"type":"fill","stem":"镶钢导轨常采用45、40Cr 等材料，硬度可达____。","segments":["镶钢导轨常采用45、40Cr 等材料，硬度可达","。"],"blanks":[{"canonical":"52～58HRC","accept":["52～58HRC","52~58HRC","52-58HRC","52~58"]}],"answerText":"52～58HRC"},{"id":"ch2-f-13","no":13,"type":"fill","stem":"塑料导轨常用____软带和环氧型耐磨导轨涂层等材料。","segments":["塑料导轨常用","软带和环氧型耐磨导轨涂层等材料。"],"blanks":[{"canonical":"聚四氟乙烯（PTFE）","accept":["聚四氟乙烯（PTFE）","聚四氟乙烯","PTFE","聚四氟乙烯(PTFE)"]}],"answerText":"聚四氟乙烯（PTFE）"},{"id":"ch2-f-14","no":14,"type":"fill","stem":"直线运动滑动导轨的截面形状有三角形、矩形、____形和圆形四种。","segments":["直线运动滑动导轨的截面形状有三角形、矩形、","形和圆形四种。"],"blanks":[{"canonical":"燕尾","accept":["燕尾"]}],"answerText":"燕尾"},{"id":"ch2-f-15","no":15,"type":"fill","stem":"导轨间隙的调整方法有____调整和____调整两种。","segments":["导轨间隙的调整方法有","调整和","调整两种。"],"blanks":[{"canonical":"压板","accept":["压板"]},{"canonical":"镶条","accept":["镶条"]}],"answerText":"压板；镶条"},{"id":"ch2-f-16","no":16,"type":"fill","stem":"滚动导轨的摩擦因数小于____，低速运动时不会产生爬行现象。","segments":["滚动导轨的摩擦因数小于","，低速运动时不会产生爬行现象。"],"blanks":[{"canonical":"0.005","accept":["0.005"]}],"answerText":"0.005"},{"id":"ch2-f-17","no":17,"type":"fill","stem":"自动换刀装置常见形式有回转刀架、____刀架、主轴与刀库合一和主轴与刀库分离等。","segments":["自动换刀装置常见形式有回转刀架、","刀架、主轴与刀库合一和主轴与刀库分离等。"],"blanks":[{"canonical":"动力","accept":["动力"]}],"answerText":"动力"},{"id":"ch2-f-18","no":18,"type":"fill","stem":"刀库的选刀方式有____选刀和____选刀两种。","segments":["刀库的选刀方式有","选刀和","选刀两种。"],"blanks":[{"canonical":"顺序","accept":["顺序"]},{"canonical":"任意","accept":["任意"]}],"answerText":"顺序；任意"},{"id":"ch2-f-19","no":19,"type":"fill","stem":"数控车床回转刀架松开时，液压缸推动刀架体抬起，使____分离。","segments":["数控车床回转刀架松开时，液压缸推动刀架体抬起，使","分离。"],"blanks":[{"canonical":"鼠牙盘","accept":["鼠牙盘","端齿盘"]}],"answerText":"鼠牙盘"},{"id":"ch2-f-20","no":20,"type":"fill","stem":"机械手夹持刀具的方法有____夹持和法兰盘夹持两种。","segments":["机械手夹持刀具的方法有","夹持和法兰盘夹持两种。"],"blanks":[{"canonical":"柄式","accept":["柄式","柄部"]}],"answerText":"柄式"}],"short":[{"id":"ch2-s-01","no":1,"type":"short","stem":"主轴部件应满足哪些基本要求？","answer":"主轴部件的基本要求有：①旋转精度；②刚度；③抗振性；④温升和热变形（应控制允许温升、减小热变形）；⑤耐磨性（精度保持性）。"},{"id":"ch2-s-02","no":2,"type":"short","stem":"滚动轴承的典型配置应考虑哪些方面？为什么前轴承的精度通常比后轴承高一级？","answer":"滚动轴承的典型配置要考虑承载能力和刚度、转速和结构等方面的要求。因为前轴承的精度对主轴旋转精度的影响比后轴承大，前支承所受载荷也大于后支承，所以前轴承的精度通常应选得比后轴承高一级。"},{"id":"ch2-s-03","no":3,"type":"short","stem":"导轨应满足哪些基本要求？产生爬行的原因有哪些？","answer":"导轨应满足的基本要求：①导向精度；②刚度和耐磨性；③低速运动平稳性；④结构简单、工艺性好。产生爬行的原因：摩擦副存在静动摩擦因数之差、运动部件质量较大、传动机构刚度不足。"},{"id":"ch2-s-04","no":4,"type":"short","stem":"滑动导轨间隙的调整方法有哪几种？","answer":"导轨间隙的调整方法有两种：①压板调整，利用压板改变导轨间隙并承受倾覆力矩；②镶条调整，利用平镶条或斜镶条调整间隙。"},{"id":"ch2-s-05","no":5,"type":"short","stem":"自动换刀装置的常见形式有哪些？刀库的选刀方式有哪两种？各有何特点？","answer":"常见形式：回转刀架、动力刀架、主轴与刀库合一的换刀装置、主轴与刀库分离的换刀装置。选刀方式：①顺序选刀，将刀具按加工顺序依次排列于刀库中，无需识别刀具，但换刀时必须重新排列刀库中的刀具顺序，比较繁琐；②任意选刀，必须对刀具作必要的编码，是目前加工中心普遍采用的换刀方式。"}]}},{"id":"ch3","no":3,"title":"机床总体设计和传动系统设计","groups":{"choice":[{"id":"ch3-c-01","no":1,"type":"choice","stem":"机床的工艺范围是指（ ）。","options":["机床的加工精度","机床的自动化程度","机床适应不同生产要求的能力","机床的额定功率"],"answer":2,"answerLetter":"C"},{"id":"ch3-c-02","no":2,"type":"choice","stem":"机床在空载条件下检测的精度称为（ ）。","options":["动态精度","静态精度","传动精度","定位精度"],"answer":1,"answerLetter":"B"},{"id":"ch3-c-03","no":3,"type":"choice","stem":"机床的可靠性常用（ ）来表示。","options":["刚度","使用寿命","效率","废品率"],"answer":3,"answerLetter":"D"},{"id":"ch3-c-04","no":4,"type":"choice","stem":"机床的效率是指（ ）。","options":["消耗于切削的有效功率与电动机输出功率之比","输出功率与输入功率之差","机械效率与电效率之和","切削功率与空载功率之比"],"answer":0,"answerLetter":"A"},{"id":"ch3-c-05","no":5,"type":"choice","stem":"主运动为旋转运动时，机床的主运动参数是（ ）。","options":["每分钟往复次数","进给量","主轴转速","背吃刀量"],"answer":2,"answerLetter":"C"},{"id":"ch3-c-06","no":6,"type":"choice","stem":"通用机床有级变速主传动的转速数列按（ ）排列。","options":["等差数列","调和数列","随机数列","等比级数"],"answer":3,"answerLetter":"D"},{"id":"ch3-c-07","no":7,"type":"choice","stem":"标准公比φ的取值范围是（ ）。","options":["0<φ≤1","1<φ≤2","2<φ≤3","φ>3"],"answer":1,"answerLetter":"B"},{"id":"ch3-c-08","no":8,"type":"choice","stem":"转速数列的级数Z 最好为2 和3 的因子乘积，其主要目的在于（ ）。","options":["便于采用双联或三联滑移齿轮变速","提高传动精度","减小传动误差","降低噪声"],"answer":0,"answerLetter":"A"},{"id":"ch3-c-09","no":9,"type":"choice","stem":"通用机床主传动链的总效率η总一般取（ ）。","options":["0.5～0.6","0.7～0.85","0.9～1","0.1～0.2"],"answer":1,"answerLetter":"B"},{"id":"ch3-c-10","no":10,"type":"choice","stem":"机床设计的第一步是（ ）。","options":["技术设计","施工设计","调查研究","整机综合评定"],"answer":2,"answerLetter":"C"},{"id":"ch3-c-11","no":11,"type":"choice","stem":"转速图中，基本组的级比指数x0 等于（ ）。","options":["1","2","3","4"],"answer":0,"answerLetter":"A"},{"id":"ch3-c-12","no":12,"type":"choice","stem":"第一扩大组的级比指数等于（ ）。","options":["1","基本组的传动副数","各变速组传动副数之积","0"],"answer":1,"answerLetter":"B"},{"id":"ch3-c-13","no":13,"type":"choice","stem":"主传动变速组中，降速传动的最小传动比一般限制为（ ）。","options":["umin≥1/2","umin≥1/3","umin≥1/6","umin≥1/4"],"answer":3,"answerLetter":"D"},{"id":"ch3-c-14","no":14,"type":"choice","stem":"X62W 型卧式铣床主轴的转速级数为（ ）。","options":["12 级","16 级","18 级","24 级"],"answer":2,"answerLetter":"C"},{"id":"ch3-c-15","no":15,"type":"choice","stem":"X62W 型卧式铣床主轴转速数列的公比φ为（ ）。","options":["1.12","1.26","1.41","1.58"],"answer":1,"answerLetter":"B"},{"id":"ch3-c-16","no":16,"type":"choice","stem":"X62W 型卧式铣床主轴的转速范围为（ ）。","options":["30～1200r/min","40～1500r/min","20～1000r/min","30～1500r/min"],"answer":3,"answerLetter":"D"},{"id":"ch3-c-17","no":17,"type":"choice","stem":"传递全部功率的最低转速称为该传动件的（ ）。","options":["最低转速","额定转速","计算转速","空载转速"],"answer":2,"answerLetter":"C"},{"id":"ch3-c-18","no":18,"type":"choice","stem":"直流主轴电动机在额定转速nd 以下为（ ）。","options":["恒功率调速","恒转矩调速","恒转速运行","变功率调速"],"answer":1,"answerLetter":"B"},{"id":"ch3-c-19","no":19,"type":"choice","stem":"滚珠丝杠螺母副的传动效率可达（ ）。","options":["0.5～0.6","0.6～0.7","0.7～0.8","0.90～0.96"],"answer":3,"answerLetter":"D"},{"id":"ch3-c-20","no":20,"type":"choice","stem":"数控机床进给系统中，滚珠丝杠螺母副调整轴向间隙应用较多的方法是（ ）。","options":["螺纹调隙式","垫片调隙式","齿差调隙式","弹簧调隙式"],"answer":2,"answerLetter":"C"}],"tf":[{"id":"ch3-t-01","no":1,"type":"tf","stem":"数控机床具有良好的柔性，可扩大机床的工艺范围。","answer":true},{"id":"ch3-t-02","no":2,"type":"tf","stem":"机床的动态精度是指机床在空载条件下检测的精度。","answer":false},{"id":"ch3-t-03","no":3,"type":"tf","stem":"机床的寿命亦称精度保持性，即机床保持其精度的期限。","answer":true},{"id":"ch3-t-04","no":4,"type":"tf","stem":"机床设计工作应从技术设计开始。","answer":false},{"id":"ch3-t-05","no":5,"type":"tf","stem":"通用机床的主参数通常用机床的最大加工尺寸来表示。","answer":true},{"id":"ch3-t-06","no":6,"type":"tf","stem":"主轴转速数列中最大相对转速损失取决于相邻两转速之比。","answer":true},{"id":"ch3-t-07","no":7,"type":"tf","stem":"公比φ取得越小，相对速度损失越小，但变速级数Z 将增加。","answer":true},{"id":"ch3-t-08","no":8,"type":"tf","stem":"空载功率与传动件的数目、转速大小及装配质量有关。","answer":true},{"id":"ch3-t-09","no":9,"type":"tf","stem":"进给传动系统在各种进给量下，最后输出轴的最大转矩可近似认为相等，属于恒转矩传动。","answer":true},{"id":"ch3-t-10","no":10,"type":"tf","stem":"卧式镗床的进给运动数目较多，共有五个进给运动。","answer":true},{"id":"ch3-t-11","no":11,"type":"tf","stem":"步进电动机的角位移量与输入脉冲数成正比，转速与脉冲频率成正比。","answer":true},{"id":"ch3-t-12","no":12,"type":"tf","stem":"滚珠丝杠螺母副具有自锁性，可承受较大的轴向载荷。","answer":false},{"id":"ch3-t-13","no":13,"type":"tf","stem":"齿差调隙式滚珠丝杠螺母副间隙调整方法在数控机床中应用较多。","answer":true},{"id":"ch3-t-14","no":14,"type":"tf","stem":"长光栅用于测量角度或角位移。","answer":false},{"id":"ch3-t-15","no":15,"type":"tf","stem":"开环进给系统的定位精度一般在±0.01mm 左右。","answer":true},{"id":"ch3-t-16","no":16,"type":"tf","stem":"伺服刚度是指伺服系统输出转矩与偏差之比。","answer":true},{"id":"ch3-t-17","no":17,"type":"tf","stem":"电主轴将电动机的转子与机床主轴做成一体。","answer":true},{"id":"ch3-t-18","no":18,"type":"tf","stem":"交流调频主轴电动机的额定转速一般为1500r/min。","answer":true},{"id":"ch3-t-19","no":19,"type":"tf","stem":"当电动机的恒功率范围小于主轴要求的恒功率范围时，须在电动机与主轴之间串联有级变速箱。","answer":true},{"id":"ch3-t-20","no":20,"type":"tf","stem":"数控机床进给系统应有快速进给运动，以缩短辅助时间。","answer":true}],"fill":[{"id":"ch3-f-01","no":1,"type":"fill","stem":"机床设计的基本要求包括工艺范围、生产率和自动化程度、____、可靠性、效率和寿命等。","segments":["机床设计的基本要求包括工艺范围、生产率和自动化程度、","、可靠性、效率和寿命等。"],"blanks":[{"canonical":"加工精度和表面粗糙度","accept":["加工精度和表面粗糙度","加工精度、表面粗糙度","加工精度与表面粗糙度"]}],"answerText":"加工精度和表面粗糙度"},{"id":"ch3-f-02","no":2,"type":"fill","stem":"机床的精度包括几何精度、____精度、运动精度和____精度。","segments":["机床的精度包括几何精度、","精度、运动精度和","精度。"],"blanks":[{"canonical":"传动","accept":["传动"]},{"canonical":"定位","accept":["定位"]}],"answerText":"传动；定位"},{"id":"ch3-f-03","no":3,"type":"fill","stem":"机床总体布局主要取决于____、机床运动的分配、工件的尺寸质量和形状等。","segments":["机床总体布局主要取决于","、机床运动的分配、工件的尺寸质量和形状等。"],"blanks":[{"canonical":"表面成形方法","accept":["表面成形方法","表面成形运动"]}],"answerText":"表面成形方法"},{"id":"ch3-f-04","no":4,"type":"fill","stem":"通用机床的主参数通常用机床的____来表示。","segments":["通用机床的主参数通常用机床的","来表示。"],"blanks":[{"canonical":"最大加工尺寸","accept":["最大加工尺寸","最大加工范围"]}],"answerText":"最大加工尺寸"},{"id":"ch3-f-05","no":5,"type":"fill","stem":"主运动为旋转运动时，主轴转速n=____。","segments":["主运动为旋转运动时，主轴转速n=","。"],"blanks":[{"canonical":"1000v/(πd)","accept":["1000v/(πd)","1000v/πd","1000v/(3.14d)","1000v/3.14d"]}],"answerText":"1000v/(πd)"},{"id":"ch3-f-06","no":6,"type":"fill","stem":"主轴转速数列按____级数排列。","segments":["主轴转速数列按","级数排列。"],"blanks":[{"canonical":"等比","accept":["等比"]}],"answerText":"等比"},{"id":"ch3-f-07","no":7,"type":"fill","stem":"变速范围Rn、公比φ与转速级数Z 之间的关系为____。","segments":["变速范围Rn、公比φ与转速级数Z 之间的关系为","。"],"blanks":[{"canonical":"Rn=φ^(Z-1)","accept":["Rn=φ^(Z-1)","φ^(Z-1)"]}],"answerText":"Rn=φ^(Z-1)"},{"id":"ch3-f-08","no":8,"type":"fill","stem":"主传动链总效率η总，对于通用机床一般取____。","segments":["主传动链总效率η总，对于通用机床一般取","。"],"blanks":[{"canonical":"0.7～0.85","accept":["0.7～0.85","0.7~0.85","0.7-0.85"]}],"answerText":"0.7～0.85"},{"id":"ch3-f-09","no":9,"type":"fill","stem":"主传动功率P 主=P 切/____。","segments":["主传动功率P 主=P 切/","。"],"blanks":[{"canonical":"η总","accept":["η总","η"]}],"answerText":"η总"},{"id":"ch3-f-10","no":10,"type":"fill","stem":"表面成形运动传动系统包括____传动系统、进给运动传动系统和____传动系统。","segments":["表面成形运动传动系统包括","传动系统、进给运动传动系统和","传动系统。"],"blanks":[{"canonical":"主运动","accept":["主运动"]},{"canonical":"切入运动","accept":["切入运动"]}],"answerText":"主运动；切入运动"},{"id":"ch3-f-11","no":11,"type":"fill","stem":"转速图上，传动副的传动比ui>1 时表示____传动，ui<1 时表示____传动。","segments":["转速图上，传动副的传动比ui>1 时表示","传动，ui<1 时表示","传动。"],"blanks":[{"canonical":"升速","accept":["升速"]},{"canonical":"降速","accept":["降速"]}],"answerText":"升速；降速"},{"id":"ch3-f-12","no":12,"type":"fill","stem":"级比指数x0=1 的变速组称为____组。","segments":["级比指数x0=1 的变速组称为","组。"],"blanks":[{"canonical":"基本","accept":["基本"]}],"answerText":"基本"},{"id":"ch3-f-13","no":13,"type":"fill","stem":"扩大组的级比指数应等于其前面各变速组____的乘积。","segments":["扩大组的级比指数应等于其前面各变速组","的乘积。"],"blanks":[{"canonical":"传动副数","accept":["传动副数","传动副的数量"]}],"answerText":"传动副数"},{"id":"ch3-f-14","no":14,"type":"fill","stem":"主传动系统中，降速传动最小传动比umin≥____，升速传动最大传动比umax≤2～2.5。","segments":["主传动系统中，降速传动最小传动比umin≥","，升速传动最大传动比umax≤2～2.5。"],"blanks":[{"canonical":"1/4","accept":["1/4","0.25"]}],"answerText":"1/4"},{"id":"ch3-f-15","no":15,"type":"fill","stem":"X62W 型卧式铣床主轴的计算转速为第____级转速，即____r/min。","segments":["X62W 型卧式铣床主轴的计算转速为第","级转速，即","r/min。"],"blanks":[{"canonical":"六","accept":["六","6"]},{"canonical":"95","accept":["95","95r/min"]}],"answerText":"六；95"},{"id":"ch3-f-16","no":16,"type":"fill","stem":"直流主轴电动机额定转速以下采用____调速（恒转矩），额定转速以上采用____调速（恒功率）。","segments":["直流主轴电动机额定转速以下采用","调速（恒转矩），额定转速以上采用","调速（恒功率）。"],"blanks":[{"canonical":"调压","accept":["调压"]},{"canonical":"调磁","accept":["调磁"]}],"answerText":"调压；调磁"},{"id":"ch3-f-17","no":17,"type":"fill","stem":"数控机床进给系统中常用的运动转换机构是____。","segments":["数控机床进给系统中常用的运动转换机构是","。"],"blanks":[{"canonical":"滚珠丝杠螺母副","accept":["滚珠丝杠螺母副","滚珠丝杠副","滚珠丝杠"]}],"answerText":"滚珠丝杠螺母副"},{"id":"ch3-f-18","no":18,"type":"fill","stem":"滚珠丝杠螺母副调整轴向间隙的方法有螺纹调隙式、____式和____式。","segments":["滚珠丝杠螺母副调整轴向间隙的方法有螺纹调隙式、","式和","式。"],"blanks":[{"canonical":"垫片调隙","accept":["垫片调隙","垫片调隙式","垫片式"]},{"canonical":"齿差调隙","accept":["齿差调隙","齿差调隙式","齿差式"]}],"answerText":"垫片调隙；齿差调隙"},{"id":"ch3-f-19","no":19,"type":"fill","stem":"伺服驱动元件应满足调速范围宽、____、输出位移有足够精度、负载特性要硬等要求。","segments":["伺服驱动元件应满足调速范围宽、","、输出位移有足够精度、负载特性要硬等要求。"],"blanks":[{"canonical":"动态响应快","accept":["动态响应快","响应快","动态响应好"]}],"answerText":"动态响应快"},{"id":"ch3-f-20","no":20,"type":"fill","stem":"伺服进给系统按有无检测反馈可分为____、____和闭环进给系统。","segments":["伺服进给系统按有无检测反馈可分为","、","和闭环进给系统。"],"blanks":[{"canonical":"开环","accept":["开环"]},{"canonical":"半闭环","accept":["半闭环"]}],"answerText":"开环；半闭环"}],"short":[{"id":"ch3-s-01","no":1,"type":"short","stem":"机床设计应满足哪些基本要求？","answer":"机床设计的基本要求主要有：①工艺范围；②生产率和自动化程度；③加工精度和表面粗糙度；④可靠性；⑤效率和寿命；⑥三化（系列化、通用化、标准化）；⑦环境保护；⑧操作安全、外观等。"},{"id":"ch3-s-02","no":2,"type":"short","stem":"简述机床的设计步骤。","answer":"机床设计的一般步骤为：调查研究→拟定方案→技术设计→整机综合评定。"},{"id":"ch3-s-03","no":3,"type":"short","stem":"什么是转速图？写出拟定转速图的基本规律（至少三条）。","answer":"转速图是表示机床各传动轴转速及各变速组传动比关系的图解。基本规律：①变速组传动副数一般为2～3 个；②基本组应放在传动顺序的最前面（扩大顺序与传动顺序一致），使中间轴的变速范围最小；③极限传动比：降速umin≥1/4，升速umax=2～2.5；④各中间轴的转速应尽量高，降速要晚、升速要早。"},{"id":"ch3-s-04","no":4,"type":"short","stem":"什么是计算转速？如何确定中型通用机床主轴的计算转速？","answer":"传递全部功率的最低转速称为该传动件的计算转速nj。转速在nj 以上为恒功率传动，在nj 以下为恒转矩传动。中型通用机床的主轴计算转速取主轴转速数列中第一个（低档）1/3 转速范围内的最高一级转速，例如X62W 型卧式铣床的主轴计算转速为nj=n6=95r/min。"},{"id":"ch3-s-05","no":5,"type":"short","stem":"滚珠丝杠螺母副有哪些特点？调整轴向间隙的方法有哪几种？","answer":"特点：传动效率高（可达0.90～0.96）；无自锁性，需要制动装置；摩擦阻力小，静动摩擦因数差异小，低速不爬行；可预紧完全消除间隙，提高刚度；寿命长。调整轴向间隙的方法：螺纹调隙式、垫片调隙式、齿差调隙式，其中齿差调隙式在数控机床中应用较多。"}]}},{"id":"ch4","no":4,"title":"金属切削刀具","groups":{"choice":[{"id":"ch4-c-01","no":1,"type":"choice","stem":"下列不属于刀具切削部分材料基本要求的是（ ）。","options":["高硬度","高耐磨性","高耐热性","良好的导电性"],"answer":3,"answerLetter":"D"},{"id":"ch4-c-02","no":2,"type":"choice","stem":"高速工具钢热处理后的硬度可达（ ）。","options":["45～50HRC","55～60HRC","62～67HRC","80～90HRC"],"answer":2,"answerLetter":"C"},{"id":"ch4-c-03","no":3,"type":"choice","stem":"硬质合金的硬度可达（ ）。","options":["89～93HRA","62～67HRA","80HRA","75HRA"],"answer":0,"answerLetter":"A"},{"id":"ch4-c-04","no":4,"type":"choice","stem":"硬质合金刀具允许的切削速度可达（ ）。","options":["20～50m/min","50～100m/min","30～80m/min","100～300m/min"],"answer":3,"answerLetter":"D"},{"id":"ch4-c-05","no":5,"type":"choice","stem":"加工普通碳钢和合金钢时，应选用的硬质合金类别为（ ）。","options":["K 类","P 类","M 类","N 类"],"answer":1,"answerLetter":"B"},{"id":"ch4-c-06","no":6,"type":"choice","stem":"可转位车刀主要由刀杆、刀片、刀垫和（ ）组成。","options":["切削液","刀架","夹紧元件","垫圈"],"answer":2,"answerLetter":"C"},{"id":"ch4-c-07","no":7,"type":"choice","stem":"可转位车刀与焊接式车刀相比，刀具寿命（ ）。","options":["差不多","提高一倍以上","降低一倍","无法比较"],"answer":1,"answerLetter":"B"},{"id":"ch4-c-08","no":8,"type":"choice","stem":"可转位刀片代号中，正三角形用字母（ ）表示。","options":["T","S","P","R"],"answer":0,"answerLetter":"A"},{"id":"ch4-c-09","no":9,"type":"choice","stem":"成形车刀按结构形状分为平体、棱体和（ ）三类。","options":["焊接式","机夹式","圆体","组合式"],"answer":2,"answerLetter":"C"},{"id":"ch4-c-10","no":10,"type":"choice","stem":"圆体成形车刀的后角一般取（ ）。","options":["3°～5°","10°～30°","40°～60°","0°"],"answer":1,"answerLetter":"B"},{"id":"ch4-c-11","no":11,"type":"choice","stem":"麻花钻中，大直径钻头常采用（ ）柄部。","options":["直柄","螺纹柄","锥柄","花键柄"],"answer":2,"answerLetter":"C"},{"id":"ch4-c-12","no":12,"type":"choice","stem":"麻花钻导向部分上，在假定工作平面内测量的前角实际上就是（ ）。","options":["螺旋角","顶角","后角","刃倾角"],"answer":0,"answerLetter":"A"},{"id":"ch4-c-13","no":13,"type":"choice","stem":"钻削时，扭矩Mc 消耗的功率最多，约占钻削总功率的（ ）。","options":["50%","60%","80%","40%"],"answer":2,"answerLetter":"C"},{"id":"ch4-c-14","no":14,"type":"choice","stem":"钻削时，进给力主要（ ）产生，约占总进给力的57%。","options":["主切削刃","副切削刃","导向部分","横刃"],"answer":3,"answerLetter":"D"},{"id":"ch4-c-15","no":15,"type":"choice","stem":"铰刀主要用于（ ）孔的精加工。","options":["大直径","小直径","深孔","中小直径"],"answer":3,"answerLetter":"D"},{"id":"ch4-c-16","no":16,"type":"choice","stem":"圆孔拉刀同时工作的齿数ze 一般应在（ ）范围内。","options":["1～2","2～3","3～8","10 以上"],"answer":2,"answerLetter":"C"},{"id":"ch4-c-17","no":17,"type":"choice","stem":"钻—铰复合刀具加工时，切削速度应按（ ）选择。","options":["钻头","铰刀","两者平均值","任意刀具"],"answer":1,"answerLetter":"B"},{"id":"ch4-c-18","no":18,"type":"choice","stem":"逆铣时，垂直进给分力使工件有（ ）的趋势。","options":["被抬起","被压下","被拉进","被推出"],"answer":0,"answerLetter":"A"},{"id":"ch4-c-19","no":19,"type":"choice","stem":"铣削力中消耗功率最多的是（ ）。","options":["背向力","切向切削力","进给力","法向力"],"answer":1,"answerLetter":"B"},{"id":"ch4-c-20","no":20,"type":"choice","stem":"一般精加工和小模数（m≤10mm）齿轮加工选用（ ）。","options":["阿基米德蜗杆滚刀","法向直廓蜗杆滚刀","插齿刀","剃齿刀"],"answer":0,"answerLetter":"A"}],"tf":[{"id":"ch4-t-01","no":1,"type":"tf","stem":"刀具切削部分材料的硬度必须远高于被加工材料的硬度。","answer":true},{"id":"ch4-t-02","no":2,"type":"tf","stem":"目前刀具材料中使用最广泛的是碳素工具钢。","answer":false},{"id":"ch4-t-03","no":3,"type":"tf","stem":"硬质合金的抗弯强度较低，不能承受较大的冲击载荷。","answer":true},{"id":"ch4-t-04","no":4,"type":"tf","stem":"可转位车刀的刀杆可多次使用，可大大节约刀杆材料。","answer":true},{"id":"ch4-t-05","no":5,"type":"tf","stem":"可转位车刀切削性能稳定，但硬质合金的消耗比焊接式车刀大。","answer":false},{"id":"ch4-t-06","no":6,"type":"tf","stem":"成形车刀切削刃上离工件中心线越远，前角越小，后角越大。","answer":true},{"id":"ch4-t-07","no":7,"type":"tf","stem":"成形车刀磨损后一般只需刃磨前面。","answer":true},{"id":"ch4-t-08","no":8,"type":"tf","stem":"直柄麻花钻一般用于大直径钻孔。","answer":false},{"id":"ch4-t-09","no":9,"type":"tf","stem":"麻花钻的螺旋角实际上就是假定工作平面内的前角。","answer":true},{"id":"ch4-t-10","no":10,"type":"tf","stem":"扩孔钻可用于铰孔、磨孔前的预加工，也可用作钻头。","answer":true},{"id":"ch4-t-11","no":11,"type":"tf","stem":"镗通孔时镗刀头倾斜安装，主偏角δ取10°～45°。","answer":false},{"id":"ch4-t-12","no":12,"type":"tf","stem":"圆孔拉刀的齿距p 一般取p=(1.2～1.9)√L。","answer":true},{"id":"ch4-t-13","no":13,"type":"tf","stem":"复合孔加工刀具的切削速度应按最大直径的刀具选择。","answer":true},{"id":"ch4-t-14","no":14,"type":"tf","stem":"复合孔加工刀具的进给量应按最小尺寸的单刀选定。","answer":true},{"id":"ch4-t-15","no":15,"type":"tf","stem":"圆柱形铣刀的螺旋角就是它的刃倾角λs。","answer":true},{"id":"ch4-t-16","no":16,"type":"tf","stem":"顺铣时切削厚度由零开始逐渐增大，刀齿无滑行现象。","answer":false},{"id":"ch4-t-17","no":17,"type":"tf","stem":"顺铣加工要求进给机构必须设有消除间隙机构。","answer":true},{"id":"ch4-t-18","no":18,"type":"tf","stem":"挤压丝锥的直径应比普通丝锥增加一个弹性恢复量，常取0.01P。","answer":true},{"id":"ch4-t-19","no":19,"type":"tf","stem":"搓丝板受行程限制，只能加工直径小于24mm 的螺纹。","answer":true},{"id":"ch4-t-20","no":20,"type":"tf","stem":"砂轮的硬度是指磨粒本身的硬度。","answer":false}],"fill":[{"id":"ch4-f-01","no":1,"type":"fill","stem":"刀具切削部分材料应满足高硬度、高耐磨性、____、足够的强度和韧性及良好工艺性等基本要求。","segments":["刀具切削部分材料应满足高硬度、高耐磨性、","、足够的强度和韧性及良好工艺性等基本要求。"],"blanks":[{"canonical":"高耐热性","accept":["高耐热性","耐热性","高的耐热性"]}],"answerText":"高耐热性"},{"id":"ch4-f-02","no":2,"type":"fill","stem":"高速工具钢的耐热性为____℃。","segments":["高速工具钢的耐热性为","℃。"],"blanks":[{"canonical":"550～600","accept":["550～600","550~600","550-600"]}],"answerText":"550～600"},{"id":"ch4-f-03","no":3,"type":"fill","stem":"硬质合金按化学成分分为K 类、____类和____类三个主要类别。","segments":["硬质合金按化学成分分为K 类、","类和","类三个主要类别。"],"blanks":[{"canonical":"P","accept":["P"]},{"canonical":"M","accept":["M"]}],"answerText":"P；M"},{"id":"ch4-f-04","no":4,"type":"fill","stem":"车刀按结构可分为整体式、焊接式、____式和____式。","segments":["车刀按结构可分为整体式、焊接式、","式和","式。"],"blanks":[{"canonical":"机夹重磨","accept":["机夹重磨","机夹重磨式"]},{"canonical":"可转位","accept":["可转位","可转位式"]}],"answerText":"机夹重磨；可转位"},{"id":"ch4-f-05","no":5,"type":"fill","stem":"可转位车刀由刀杆、刀片、____和夹紧元件组成。","segments":["可转位车刀由刀杆、刀片、","和夹紧元件组成。"],"blanks":[{"canonical":"刀垫","accept":["刀垫"]}],"answerText":"刀垫"},{"id":"ch4-f-06","no":6,"type":"fill","stem":"成形车刀按结构形状分为平体、____和____三类。","segments":["成形车刀按结构形状分为平体、","和","三类。"],"blanks":[{"canonical":"棱体","accept":["棱体"]},{"canonical":"圆体","accept":["圆体"]}],"answerText":"棱体；圆体"},{"id":"ch4-f-07","no":7,"type":"fill","stem":"麻花钻由柄部、____和____三部分组成。","segments":["麻花钻由柄部、","和","三部分组成。"],"blanks":[{"canonical":"颈部","accept":["颈部"]},{"canonical":"工作部分","accept":["工作部分"]}],"answerText":"颈部；工作部分"},{"id":"ch4-f-08","no":8,"type":"fill","stem":"麻花钻的____实际上就是假定工作平面内的前角。","segments":["麻花钻的","实际上就是假定工作平面内的前角。"],"blanks":[{"canonical":"螺旋角","accept":["螺旋角"]}],"answerText":"螺旋角"},{"id":"ch4-f-09","no":9,"type":"fill","stem":"钻削时，扭矩Mc 消耗的功率约占钻削总功率的____。","segments":["钻削时，扭矩Mc 消耗的功率约占钻削总功率的","。"],"blanks":[{"canonical":"80%","accept":["80%","80"]}],"answerText":"80%"},{"id":"ch4-f-10","no":10,"type":"fill","stem":"拉削方式主要有分层式、____式和____式三种。","segments":["拉削方式主要有分层式、","式和","式三种。"],"blanks":[{"canonical":"分块","accept":["分块","分块式"]},{"canonical":"组合","accept":["组合","组合式"]}],"answerText":"分块；组合"},{"id":"ch4-f-11","no":11,"type":"fill","stem":"铣削用量包括铣削速度、____、背吃刀量和侧吃刀量。","segments":["铣削用量包括铣削速度、","、背吃刀量和侧吃刀量。"],"blanks":[{"canonical":"进给量","accept":["进给量"]}],"answerText":"进给量"},{"id":"ch4-f-12","no":12,"type":"fill","stem":"铣削时主运动是____的旋转运动。","segments":["铣削时主运动是","的旋转运动。"],"blanks":[{"canonical":"铣刀","accept":["铣刀"]}],"answerText":"铣刀"},{"id":"ch4-f-13","no":13,"type":"fill","stem":"铣刀的旋转方向与工件进给方向相反时称为____，相同时称为____。","segments":["铣刀的旋转方向与工件进给方向相反时称为","，相同时称为","。"],"blanks":[{"canonical":"逆铣","accept":["逆铣"]},{"canonical":"顺铣","accept":["顺铣"]}],"answerText":"逆铣；顺铣"},{"id":"ch4-f-14","no":14,"type":"fill","stem":"端铣方式有对称端铣、____和____三种。","segments":["端铣方式有对称端铣、","和","三种。"],"blanks":[{"canonical":"不对称逆铣","accept":["不对称逆铣"]},{"canonical":"不对称顺铣","accept":["不对称顺铣"]}],"answerText":"不对称逆铣；不对称顺铣"},{"id":"ch4-f-15","no":15,"type":"fill","stem":"铲齿成形铣刀的齿背曲线为____螺旋线。","segments":["铲齿成形铣刀的齿背曲线为","螺旋线。"],"blanks":[{"canonical":"阿基米德","accept":["阿基米德"]}],"answerText":"阿基米德"},{"id":"ch4-f-16","no":16,"type":"fill","stem":"丝锥是加工____螺纹的刀具，板牙是加工____螺纹的刀具。","segments":["丝锥是加工","螺纹的刀具，板牙是加工","螺纹的刀具。"],"blanks":[{"canonical":"内","accept":["内","内螺纹"]},{"canonical":"外","accept":["外","外螺纹"]}],"answerText":"内；外"},{"id":"ch4-f-17","no":17,"type":"fill","stem":"滚丝轮和搓丝板是利用____原理加工螺纹的刀具。","segments":["滚丝轮和搓丝板是利用","原理加工螺纹的刀具。"],"blanks":[{"canonical":"塑性变形（滚压）","accept":["塑性变形（滚压）","塑性变形","滚压","塑性变形(滚压)"]}],"answerText":"塑性变形（滚压）"},{"id":"ch4-f-18","no":18,"type":"fill","stem":"齿轮滚刀按基本蜗杆可分为____滚刀和____滚刀。","segments":["齿轮滚刀按基本蜗杆可分为","滚刀和","滚刀。"],"blanks":[{"canonical":"阿基米德","accept":["阿基米德"]},{"canonical":"法向直廓","accept":["法向直廓"]}],"answerText":"阿基米德；法向直廓"},{"id":"ch4-f-19","no":19,"type":"fill","stem":"磨料颗粒尺寸大于40μm 的称为磨粒，其粒度号范围为____。","segments":["磨料颗粒尺寸大于40μm 的称为磨粒，其粒度号范围为","。"],"blanks":[{"canonical":"8#～240#","accept":["8#～240#","8#~240#","8#-240#"]}],"answerText":"8#～240#"},{"id":"ch4-f-20","no":20,"type":"fill","stem":"立方氮化硼砂轮的硬度仅次于____，耐热性和化学稳定性优于金刚石。","segments":["立方氮化硼砂轮的硬度仅次于","，耐热性和化学稳定性优于金刚石。"],"blanks":[{"canonical":"金刚石","accept":["金刚石"]}],"answerText":"金刚石"}],"short":[{"id":"ch4-s-01","no":1,"type":"short","stem":"刀具切削部分材料应满足哪些基本要求？目前使用最广泛的两类刀具材料是什么？","answer":"基本要求：①高的硬度；②高的耐磨性；③高的耐热性；④足够的强度和韧性；⑤良好的工艺性。目前使用最广泛的两类刀具材料是高速工具钢和硬质合金。"},{"id":"ch4-s-02","no":2,"type":"short","stem":"可转位车刀与焊接式车刀相比有哪些优点？","answer":"①刀具寿命比焊接式车刀提高一倍以上；②刀杆可多次使用，大大节约刀杆材料；③切削性能稳定、断屑可靠；④刀片用废后可回收利用，减少硬质合金消耗；⑤转位迅速，提高生产率；⑥有利于采用涂层刀片，发挥涂层技术优势。"},{"id":"ch4-s-03","no":3,"type":"short","stem":"麻花钻由哪几部分组成？各部分有何功用？","answer":"麻花钻由柄部、颈部和工作部分三部分组成。柄部用于夹持钻头并传递动力，直柄用于小直径钻头，锥柄用于大直径钻头；颈部是柄部与工作部分的连接部分，用于打标记，小直径直柄钻头没有颈部；工作部分由切削部分和导向部分组成，切削部分担任主要切削工作，导向部分用于引导钻头并作为切削部分重磨后的后备部分。"},{"id":"ch4-s-04","no":4,"type":"short","stem":"逆铣与顺铣各有什么特点？为什么顺铣要求进给机构必须设有消除间隙机构？","answer":"逆铣：切削厚度由零逐渐增大，刀齿切入时在已加工表面滑行、挤压摩擦，加剧刀具磨损并产生冷硬层，垂直分力使工件有被抬起的趋势。顺铣：切削厚度由最大开始，刀齿无滑行现象，刀具磨损小，垂直分力将工件压向工作台，有利于工件夹紧，但水平进给分力与进给方向相同，若进给丝杠螺母副存在间隙，会引起工件窜动，故顺铣时进给机构必须设有消除间隙机构。"},{"id":"ch4-s-05","no":5,"type":"short","stem":"砂轮的特性要素有哪些？选择粒度时遵循什么原则？","answer":"砂轮的特性要素有磨料、粒度、结合剂、硬度、组织五个方面。粒度选择原则：①精磨时应选用粒度号较大的砂轮，以减小表面粗糙度值，粗磨时选用粒度号较小的砂轮以提高磨削效率；②砂轮速度高或砂轮与工件接触面积大时，宜选用粒度号较小的砂轮，以免烧伤工件表面；③磨削软而韧的金属时，宜选用粒度号较小的砂轮，增大容屑空间避免堵塞；磨削硬而脆的金属时，宜选用粒度号较大的砂轮，增加同时参加磨削的磨粒数，提高生产率。"}]}}]};
+
+</script>
+  <script>
+/* 机械制造装备题库 · 判分与统计引擎（纯函数，便于 node 校验） */
+(function (global) {
+  'use strict';
+
+  /**
+   * 答案规范化：全半角、大小写、空格、标点、数值区间写法统一。
+   * 输入容忍度只影响判分，不改变展示的标准答案。
+   */
+  function normalize(input) {
+    var s = input == null ? '' : String(input);
+    try {
+      s = s.normalize('NFKC');
+    } catch (e) { /* 老浏览器忽略 */ }
+    s = s.replace(/\u3000/g, ' ');
+    s = s.replace(/[：:﹕∶]/g, ':');
+    s = s.replace(/[～〜]/g, '~');
+    s = s.replace(/[—–－]/g, '-');
+    s = s.replace(/(\d)-(?=\d)/g, '$1~'); // 550-600 → 550~600
+    s = s.replace(/(\d)\s*度/g, '$1°');
+    s = s.toLowerCase();
+    s = s.replace(/\s+/g, '');
+    s = s.replace(/[。．.]$/, '');
+    s = s.replace(/[；;]$/, '');
+    return s;
+  }
+
+  function expectedText(q) {
+    if (!q) return '';
+    if (q.type === 'choice') {
+      return 'ABCD'[q.answer] + '．' + (q.options ? q.options[q.answer] : '');
+    }
+    if (q.type === 'tf') return q.answer ? '√ 正确' : '× 错误';
+    if (q.type === 'fill') {
+      return (q.blanks || []).map(function (b) { return b.canonical; }).join('；');
+    }
+    return q.answer || '';
+  }
+
+  function gradeChoice(q, index) {
+    return { correct: Number(index) === Number(q.answer), expected: q.answer };
+  }
+
+  function gradeTF(q, value) {
+    return { correct: !!value === !!q.answer, expected: q.answer };
+  }
+
+  function gradeFill(q, values) {
+    var blanks = q.blanks || [];
+    var out = [];
+    var all = true;
+    for (var i = 0; i < blanks.length; i += 1) {
+      var raw = values && values[i] != null ? String(values[i]) : '';
+      var value = normalize(raw);
+      var pool = [blanks[i].canonical].concat(blanks[i].accept || []);
+      var ok = false;
+      if (value !== '') {
+        for (var j = 0; j < pool.length; j += 1) {
+          if (normalize(pool[j]) === value) { ok = true; break; }
+        }
+      }
+      if (!ok) all = false;
+      out.push({
+        ok: ok,
+        empty: value === '',
+        canonical: blanks[i].canonical,
+        value: raw
+      });
+    }
+    return { correct: all, blanks: out };
+  }
+
+  /** 记录一次作答；返回 {rec, first}，first 表示是否为该题首次作答。 */
+  function record(progress, qid, correct, now) {
+    var rec = progress[qid];
+    if (!rec) {
+      rec = { attempts: 0, wrong: 0, firstCorrect: null, corrected: false, done: false, lastAt: 0 };
+    }
+    var first = rec.attempts === 0;
+    rec.attempts += 1;
+    rec.done = true;
+    rec.lastAt = now || Date.now();
+    if (first) rec.firstCorrect = !!correct;
+    if (!correct) {
+      rec.wrong = (rec.wrong || 0) + 1;
+    } else if (rec.firstCorrect === false) {
+      rec.corrected = true;
+    }
+    progress[qid] = rec;
+    return { rec: rec, first: first };
+  }
+
+  function addWrong(wrong, q, now) {
+    var t = now || Date.now();
+    var rec = wrong[q.id];
+    if (!rec) {
+      rec = {
+        chapterId: q.chapterId,
+        type: q.type,
+        wrongCount: 0,
+        firstAt: t,
+        lastAt: t,
+        corrected: false
+      };
+    }
+    rec.wrongCount += 1;
+    rec.lastAt = t;
+    rec.corrected = false;
+    wrong[q.id] = rec;
+    return rec;
+  }
+
+  function markCorrected(wrong, qid) {
+    if (wrong[qid]) wrong[qid].corrected = true;
+  }
+
+  function statsFor(questions, progress) {
+    var st = {
+      total: questions.length,
+      done: 0,
+      objectiveTotal: 0,
+      objectiveDone: 0,
+      firstCorrect: 0,
+      mastered: 0,
+      rated: 0
+    };
+    for (var i = 0; i < questions.length; i += 1) {
+      var q = questions[i];
+      var rec = progress[q.id];
+      if (q.type !== 'short') st.objectiveTotal += 1;
+      if (!rec || !rec.done) continue;
+      st.done += 1;
+      if (q.type !== 'short') {
+        st.objectiveDone += 1;
+        if (rec.firstCorrect) st.firstCorrect += 1;
+      } else if (rec.selfRating) {
+        st.rated += 1;
+        if (rec.selfRating === 'mastered') st.mastered += 1;
+      }
+    }
+    st.accuracy = st.objectiveDone
+      ? Math.round((st.firstCorrect * 100) / st.objectiveDone)
+      : null;
+    return st;
+  }
+
+  function sessionSummary(session) {
+    var sum = {
+      total: session.ids.length,
+      done: 0,
+      firstOk: 0,
+      firstBad: 0,
+      corrected: [],
+      pending: []
+    };
+    for (var i = 0; i < session.ids.length; i += 1) {
+      var r = session.results[session.ids[i]];
+      if (!r) continue;
+      sum.done += 1;
+      if (r.first) {
+        sum.firstOk += 1;
+      } else {
+        sum.firstBad += 1;
+        if (r.last) sum.corrected.push(session.ids[i]);
+        else sum.pending.push(session.ids[i]);
+      }
+    }
+    sum.accuracy = sum.done ? Math.round((sum.firstOk * 100) / sum.done) : null;
+    return sum;
+  }
+
+  /* 可复现洗牌：同一 seed 得到同一顺序 */
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(list, seed) {
+    var arr = list.slice();
+    var rnd = mulberry32(seed == null ? 1 : seed);
+    for (var i = arr.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  global.JX_ENGINE = {
+    normalize: normalize,
+    expectedText: expectedText,
+    gradeChoice: gradeChoice,
+    gradeTF: gradeTF,
+    gradeFill: gradeFill,
+    record: record,
+    addWrong: addWrong,
+    markCorrected: markCorrected,
+    statsFor: statsFor,
+    sessionSummary: sessionSummary,
+    shuffle: shuffle
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+  <script>
+/* 机械制造装备题库 · 本地存储（localStorage 持久化，失败时内存降级） */
+(function (global) {
+  'use strict';
+
+  var KEY = 'jx-tiku:v1';
+  var SCHEMA = 1;
+
+  function defaults() {
+    return {
+      v: SCHEMA,
+      progress: {},
+      wrong: {},
+      settings: { order: 'seq' },
+      last: null
+    };
+  }
+
+  var available = false;
+  try {
+    var probe = '__jx_probe__';
+    global.localStorage.setItem(probe, '1');
+    global.localStorage.removeItem(probe);
+    available = true;
+  } catch (e) {
+    available = false;
+  }
+
+  var memory = null;
+
+  function sanitize(obj) {
+    var base = defaults();
+    if (!obj || typeof obj !== 'object') return base;
+    if (obj.v !== SCHEMA) return base;
+    if (obj.progress && typeof obj.progress === 'object') base.progress = obj.progress;
+    if (obj.wrong && typeof obj.wrong === 'object') base.wrong = obj.wrong;
+    if (obj.settings && typeof obj.settings === 'object') {
+      base.settings.order = obj.settings.order === 'random' ? 'random' : 'seq';
+    }
+    if (obj.last && typeof obj.last === 'object') base.last = obj.last;
+    return base;
+  }
+
+  function load() {
+    if (!available) return memory || defaults();
+    try {
+      var raw = global.localStorage.getItem(KEY);
+      if (!raw) return defaults();
+      return sanitize(JSON.parse(raw));
+    } catch (e) {
+      return defaults();
+    }
+  }
+
+  function save(state) {
+    memory = state;
+    if (!available) return false;
+    try {
+      global.localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      available = false;
+      return false;
+    }
+  }
+
+  function reset() {
+    memory = defaults();
+    if (available) {
+      try { global.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    }
+  }
+
+  global.JX_STORE = {
+    KEY: KEY,
+    SCHEMA: SCHEMA,
+    load: load,
+    save: save,
+    reset: reset,
+    isAvailable: function () { return available; }
+  };
+})(window);
+</script>
+  <script>
+/* 机械制造装备题库 · 应用逻辑 */
+(function () {
+  'use strict';
+
+  var DATA = window.JX_DATA;
+  var E = window.JX_ENGINE;
+  var S = window.JX_STORE;
+
+  if (!DATA || !DATA.chapters) {
+    document.getElementById('app').innerHTML =
+      '<div class="empty" style="margin:40px auto;max-width:520px"><b>题库数据未加载</b>请确认 js/data.js 存在且完整。</div>';
+    return;
+  }
+
+  var TYPES = ['choice', 'tf', 'fill', 'short'];
+  var LABEL = { choice: '选择题', tf: '判断题', fill: '填空题', short: '简答题' };
+  var TYPE_ICON = { choice: 'i-target', tf: 'i-check', fill: 'i-pen', short: 'i-lines' };
+  var TYPE_CHIP = { choice: '', tf: 'teal', fill: 'amber', short: 'violet' };
+  var CHAPTER_COLORS = ['#2563eb', '#0d9488', '#4f46e5', '#d97706'];
+  var SKEY = 'jx-session:v1';
+
+  var CHAPTERS = DATA.chapters;
+  var QINDEX = {};
+
+  CHAPTERS.forEach(function (ch) {
+    TYPES.forEach(function (t) {
+      ch.groups[t].forEach(function (q) {
+        q.chapterId = ch.id;
+        q.chapterNo = ch.no;
+        q.chapterTitle = ch.title;
+        q.type = t;
+        QINDEX[q.id] = { q: q, chapter: ch, type: t };
+      });
+    });
+  });
+
+  var state = {
+    db: S.load(),
+    view: 'home',
+    chapterId: null,
+    session: null,
+    selected: null,
+    fillValues: [],
+    shortNote: '',
+    showAnswer: false,
+    rated: null,
+    graded: false,
+    lastFillInput: null,
+    filters: { chapter: 'all', type: 'all' },
+    storageOK: S.isAvailable(),
+    toastTimer: null
+  };
+
+  /* ================= 工具 ================= */
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function icon(name, cls) {
+    return '<svg class="i ' + (cls || '') + '" aria-hidden="true"><use href="#' + name + '"/></svg>';
+  }
+
+  function pct(a, b) {
+    if (!b) return null;
+    return Math.round((a * 100) / b);
+  }
+
+  function chapterById(id) {
+    for (var i = 0; i < CHAPTERS.length; i += 1) {
+      if (CHAPTERS[i].id === id) return CHAPTERS[i];
+    }
+    return null;
+  }
+
+  function allQuestions(ch) {
+    var out = [];
+    TYPES.forEach(function (t) { out = out.concat(ch.groups[t]); });
+    return out;
+  }
+
+  function chapterColor(ch) {
+    return CHAPTER_COLORS[(ch.no - 1) % CHAPTER_COLORS.length];
+  }
+
+  function chapterWrongCount(chapterId) {
+    var n = 0;
+    Object.keys(state.db.wrong).forEach(function (id) {
+      var item = QINDEX[id];
+      if (item && item.chapter.id === chapterId) n += 1;
+    });
+    return n;
+  }
+
+  function currentItem() {
+    var s = state.session;
+    if (!s || s.index < 0 || s.index >= s.ids.length) return null;
+    return QINDEX[s.ids[s.index]] || null;
+  }
+
+  function currentQ() {
+    var item = currentItem();
+    return item ? item.q : null;
+  }
+
+  function persist() {
+    var ok = S.save(state.db);
+    if (!ok && state.storageOK) {
+      state.storageOK = false;
+      toast('浏览器存储不可用，本次进度不会保存');
+    }
+  }
+
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  function saveSession() {
+    if (!state.session) return;
+    try {
+      sessionStorage.setItem(SKEY, JSON.stringify(state.session));
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadStoredSession() {
+    try {
+      var raw = sessionStorage.getItem(SKEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.ids) || !s.ids.length) return null;
+      for (var i = 0; i < s.ids.length; i += 1) {
+        if (!QINDEX[s.ids[i]]) return null;
+      }
+      s.index = Math.max(0, Math.min(Number(s.index) || 0, s.ids.length));
+      if (!s.results) s.results = {};
+      if (!s.details) s.details = {};
+      if (!s.startedAt) s.startedAt = Date.now();
+      if (!s.back) s.back = s.chapterId ? '#/chapter/' + s.chapterId : '#/wrong';
+      return s;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearStoredSession() {
+    try { sessionStorage.removeItem(SKEY); } catch (e) { /* ignore */ }
+  }
+
+  /* ================= 路由与视图 ================= */
+
+  function go(hash) {
+    if (location.hash === hash) route();
+    else location.hash = hash;
+  }
+
+  function route() {
+    var hash = location.hash || '#/home';
+    if (hash.indexOf('#/chapter/') === 0) {
+      showChapter(hash.slice(10));
+      return;
+    }
+    if (hash === '#/practice') {
+      if (state.session) showPractice();
+      else go('#/home');
+      return;
+    }
+    if (hash === '#/summary') {
+      if (state.session) showSummary();
+      else go('#/home');
+      return;
+    }
+    if (hash === '#/wrong') {
+      showWrong();
+      return;
+    }
+    showHome();
+  }
+
+  function setView(name) {
+    state.view = name;
+    $$('.view').forEach(function (view) {
+      view.classList.toggle('active', view.id === 'view-' + name);
+    });
+    renderTopbar();
+    closeDrawer();
+    window.scrollTo(0, 0);
+  }
+
+  function renderTopbar() {
+    var back = $('#btn-back');
+    var title = $('#topbar-title');
+    var sub = $('#topbar-sub');
+    var ch = state.chapterId ? chapterById(state.chapterId) : null;
+    back.hidden = state.view === 'home';
+    if (state.view === 'home') {
+      title.textContent = '机械制造装备题库';
+      sub.textContent = '第 1–4 章 · 260 题';
+    } else if (state.view === 'chapter' && ch) {
+      title.textContent = '第 ' + ch.no + ' 章 · ' + ch.title;
+      sub.textContent = '分章练习';
+    } else if (state.view === 'practice') {
+      var s = state.session;
+      var q = currentQ();
+      title.textContent = q ? (ch ? '第 ' + ch.no + ' 章 · ' : '错题本 · ') + LABEL[q.type] : '练习';
+      sub.textContent = s ? (s.index + 1) + ' / ' + s.ids.length + ' 题' : '';
+    } else if (state.view === 'summary') {
+      title.textContent = '本次小结';
+      sub.textContent = state.session ? state.session.ids.length + ' 题' : '';
+    } else if (state.view === 'wrong') {
+      title.textContent = '错题本';
+      sub.textContent = '共 ' + Object.keys(state.db.wrong).length + ' 题';
+    }
+  }
+
+  function backTarget() {
+    if (state.view === 'practice' || state.view === 'summary') {
+      return (state.session && state.session.back) ? state.session.back : '#/home';
+    }
+    return '#/home';
+  }
+
+  function showHome() {
+    state.view = 'home';
+    state.chapterId = null;
+    state.session = state.session || loadStoredSession();
+    setView('home');
+    renderHome();
+  }
+
+  function showChapter(id) {
+    var ch = chapterById(id);
+    if (!ch) { go('#/home'); return; }
+    state.chapterId = id;
+    setView('chapter');
+    renderChapter(ch);
+  }
+
+  function showWrong() {
+    setView('wrong');
+    renderWrong();
+  }
+
+  function showPractice() {
+    var s = state.session;
+    if (!s) { go('#/home'); return; }
+    if (s.index >= s.ids.length) { finishSession(); return; }
+    setView('practice');
+    var item = currentItem();
+    if (!item) { go('#/home'); return; }
+    var detail = s.details[item.q.id] || {};
+    state.selected = detail.selected != null ? detail.selected : null;
+    state.fillValues = Array.isArray(detail.values) ? detail.values.slice() : [];
+    state.shortNote = detail.note || '';
+    state.showAnswer = !!detail.showAnswer;
+    state.rated = detail.rating || null;
+    state.graded = !!s.results[item.q.id];
+    state.lastFillInput = null;
+    renderPractice(item);
+  }
+
+  function showSummary() {
+    if (!state.session) { go('#/home'); return; }
+    setView('summary');
+    renderSummary();
+  }
+
+  /* ================= 首页 ================= */
+
+  function overallStats() {
+    var total = 0;
+    var done = 0;
+    var objDone = 0;
+    var first = 0;
+    CHAPTERS.forEach(function (ch) {
+      var st = E.statsFor(allQuestions(ch), state.db.progress);
+      total += st.total;
+      done += st.done;
+      objDone += st.objectiveDone;
+      first += st.firstCorrect;
+    });
+    return {
+      total: total,
+      done: done,
+      accuracy: objDone ? Math.round((first * 100) / objDone) : null,
+      wrong: Object.keys(state.db.wrong).length
+    };
+  }
+
+  function resumeInfo() {
+    var s = state.session;
+    if (!s || !Array.isArray(s.ids) || !s.ids.length) return null;
+    if (s.index >= s.ids.length) return { label: '查看上次小结', hash: '#/summary' };
+    var item = QINDEX[s.ids[s.index]];
+    if (!item) return null;
+    var where = s.type === 'wrong' ? '错题本' : (s.type === 'all' ? '综合练习' : LABEL[s.type]);
+    var prefix = item.chapter ? '第 ' + item.chapter.no + ' 章 · ' : '';
+    return {
+      label: '继续：' + prefix + where + ' ' + (s.index + 1) + '/' + s.ids.length,
+      hash: '#/practice'
+    };
+  }
+
+  function renderHome() {
+    var ov = overallStats();
+    var donePct = ov.total ? Math.round((ov.done * 100) / ov.total) : 0;
+    var circumference = 2 * Math.PI * 52;
+    var offset = circumference * (1 - donePct / 100);
+    var resume = resumeInfo();
+
+    var html = '<div class="wrap">';
+    html += '<section class="hero">';
+    html += '<div class="hero-main">';
+    html += '<p class="eyebrow">机械制造装备 · 第一至四章</p>';
+    html += '<h1>题库练习</h1>';
+    html += '<p class="hero-sub">按章练习，答错可当场重做；进度、错题与上次位置自动保存在本机，随时接着练。</p>';
+    html += '<div class="hero-stats">';
+    html += '<span><b>' + ov.total + '</b> 题</span>';
+    html += '<span><b>' + CHAPTERS.length + '</b> 章</span>';
+    html += '<span><b>' + ov.done + '</b> 已练</span>';
+    html += '<span><b>' + (ov.accuracy == null ? '—' : ov.accuracy + '%') + '</b> 客观题正确率</span>';
+    html += '</div>';
+    html += '<div class="hero-actions">';
+    if (resume) {
+      html += '<button class="btn light" data-action="resume">' + icon('i-refresh') + ' ' + esc(resume.label) + '</button>';
+    } else {
+      html += '<button class="btn light" data-chapter="ch1">' + icon('i-book') + ' 从第 1 章开始</button>';
+    }
+    html += '<button class="btn glass" data-action="help">' + icon('i-help') + ' 使用说明</button>';
+    html += '</div></div>';
+    html += '<div class="hero-ring">';
+    html += '<svg viewBox="0 0 120 120" aria-hidden="true">';
+    html += '<circle class="ring-bg" cx="60" cy="60" r="52"/>';
+    html += '<circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="' + circumference.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/>';
+    html += '</svg>';
+    html += '<div class="ring-label"><b>' + donePct + '%</b><span>总进度</span></div>';
+    html += '</div></section>';
+
+    if (!state.storageOK) {
+      html += '<div class="storage-warn">当前浏览器无法写入本地存储（可能是隐私模式），本次练习进度不会被保存。</div>';
+    }
+
+    html += '<div class="section-head"><h2>按章练习</h2><span>共 4 章 260 题</span></div>';
+    html += '<div class="chapter-grid">';
+    CHAPTERS.forEach(function (ch) {
+      var st = E.statsFor(allQuestions(ch), state.db.progress);
+      var meta = TYPES.map(function (t) { return ch.groups[t].length + ' ' + LABEL[t].replace('题', ''); }).join(' · ');
+      html += '<button class="chapter-card" data-chapter="' + ch.id + '" style="--c:' + chapterColor(ch) + '">';
+      html += '<div class="cc-top"><span class="cc-no">第 ' + ch.no + ' 章</span><span class="cc-pill">65 题</span></div>';
+      html += '<h2 class="cc-title">' + esc(ch.title) + '</h2>';
+      html += '<div class="cc-meta">' + meta + '</div>';
+      html += '<div class="cc-bar"><i style="width:' + Math.round((st.done * 100) / st.total) + '%"></i></div>';
+      html += '<div class="cc-foot"><span>已练 ' + st.done + '/65</span><span>正确率 ' + (st.accuracy == null ? '—' : st.accuracy + '%') + '</span></div>';
+      html += '</button>';
+    });
+    html += '</div>';
+
+    html += '<button class="wrong-banner" data-nav="wrong">';
+    html += '<span class="wb-ico">' + icon('i-refresh') + '</span>';
+    html += '<span class="wb-main"><b>错题本</b><small>' + (ov.wrong ? '共 ' + ov.wrong + ' 题，随时重练' : '答错的题会自动收进来') + '</small></span>';
+    html += '<span class="wb-count">' + ov.wrong + '</span>';
+    html += icon('i-chevron');
+    html += '</button>';
+
+    html += '<div class="home-note"><b>练习说明</b> · 选择题、判断题点选即判；填空题逐空判定，可点符号面板输入 ω、φ、μ 等；简答题先写要点，再对照参考答案自评。答错后可「重做本题」，首次错误仍计入正确率。题库依据《机械制造装备 第 4 版》（黄鹤汀）课件编制。</div>';
+    html += '</div>';
+
+    $('#view-home').innerHTML = html;
+  }
+
+  /* ================= 章节页 ================= */
+
+  function renderChapter(ch) {
+    var qs = allQuestions(ch);
+    var st = E.statsFor(qs, state.db.progress);
+    var order = state.db.settings.order === 'random' ? 'random' : 'seq';
+    var color = chapterColor(ch);
+
+    var html = '<div class="wrap">';
+    html += '<section class="chapter-hero" style="--c:' + color + '">';
+    html += '<p class="eyebrow">第 ' + ch.no + ' 章</p>';
+    html += '<h1>' + esc(ch.title) + '</h1>';
+    html += '<p>20 选择 · 20 判断 · 20 填空 · 5 简答 · 共 65 题</p>';
+    html += '<div class="chapter-progress"><div class="bar"><i style="width:' + Math.round((st.done * 100) / st.total) + '%"></i></div>';
+    html += '<span>已练 ' + st.done + '/65 · 客观题正确率 ' + (st.accuracy == null ? '—' : st.accuracy + '%') + '</span></div>';
+    html += '</section>';
+
+    html += '<div class="chapter-tools"><div><h2>选择题型</h2><small>选择后直接进入练习</small></div>';
+    html += '<div class="seg" role="group" aria-label="出题顺序">';
+    html += '<button data-order="seq" class="' + (order === 'seq' ? 'on' : '') + '">顺序</button>';
+    html += '<button data-order="random" class="' + (order === 'random' ? 'on' : '') + '">随机</button>';
+    html += '</div></div>';
+
+    html += '<div class="type-list">';
+    TYPES.forEach(function (t) {
+      var group = ch.groups[t];
+      var tst = E.statsFor(group, state.db.progress);
+      var meta;
+      var big;
+      var small;
+      if (t === 'short') {
+        meta = '已自评 ' + tst.rated + '/' + group.length + ' · 掌握 ' + tst.mastered;
+        big = tst.mastered + '/' + group.length;
+        small = '已掌握';
+      } else {
+        meta = '已练 ' + tst.done + '/' + group.length + ' · 正确率 ' + (tst.accuracy == null ? '—' : tst.accuracy + '%');
+        big = tst.accuracy == null ? '—' : tst.accuracy + '%';
+        small = '正确率';
+      }
+      html += '<button class="type-row" data-type="' + t + '">';
+      html += '<span class="type-ico ' + t + '">' + icon(TYPE_ICON[t]) + '</span>';
+      html += '<span class="type-main"><b>' + LABEL[t] + '</b><small>' + group.length + ' 题 · ' + meta + '</small></span>';
+      html += '<span class="type-stat"><b>' + big + '</b>' + small + '</span>';
+      html += icon('i-chevron', 'type-chev');
+      html += '</button>';
+    });
+    html += '</div>';
+
+    html += '<div class="cta-row">';
+    html += '<button class="big-cta" data-start="all">' + icon('i-grid') + '<span><b>本章综合练习</b><small>65 题 · ' + (order === 'random' ? '随机' : '顺序') + '出题</small></span></button>';
+    html += '<button class="wrong-cta" data-action="wrong-chapter">' + icon('i-refresh') + '<span><b>本章错题</b><small>' + chapterWrongCount(ch.id) + ' 题在错题本</small></span></button>';
+    html += '</div>';
+
+    html += '<div class="chapter-note">答错后可以点「重做本题」立即重填；首次错误的记录会保留在正确率与错题本中。简答题先写要点，再展开参考答案自评。</div>';
+    html += '</div>';
+
+    $('#view-chapter').innerHTML = html;
+  }
+
+  /* ================= 练习 ================= */
+
+  function startSession(chapterId, type, opts) {
+    opts = opts || {};
+    var ch = chapterId ? chapterById(chapterId) : null;
+    var ids = [];
+
+    if (opts.ids && opts.ids.length) {
+      ids = opts.ids.slice();
+    } else if (ch) {
+      if (type === 'all') {
+        TYPES.forEach(function (t) {
+          ids = ids.concat(ch.groups[t].map(function (q) { return q.id; }));
+        });
+      } else {
+        ids = ch.groups[type].map(function (q) { return q.id; });
+      }
+    }
+
+    ids = ids.filter(function (id) { return !!QINDEX[id]; });
+    if (!ids.length) { toast('没有可练习的题目'); return; }
+
+    var order = opts.ids ? 'seq' : (state.db.settings.order === 'random' ? 'random' : 'seq');
+    var seed = opts.seed || Date.now();
+    if (order === 'random' && !opts.keepOrder) ids = E.shuffle(ids, seed);
+
+    state.session = {
+      ids: ids,
+      index: 0,
+      chapterId: chapterId || null,
+      type: type,
+      order: order,
+      seed: seed,
+      startedAt: Date.now(),
+      results: {},
+      details: {},
+      back: opts.back || (chapterId ? '#/chapter/' + chapterId : '#/wrong')
+    };
+    saveSession();
+    go('#/practice');
+  }
+
+  function finishSession() {
+    if (!state.session) { go('#/home'); return; }
+    state.session.index = state.session.ids.length;
+    saveSession();
+    go('#/summary');
+  }
+
+  function nextQuestion() {
+    var s = state.session;
+    if (!s) return;
+    if (s.index >= s.ids.length - 1) { finishSession(); return; }
+    s.index += 1;
+    saveSession();
+    showPractice();
+  }
+
+  function prevQuestion() {
+    var s = state.session;
+    if (!s || s.index <= 0) return;
+    s.index -= 1;
+    saveSession();
+    showPractice();
+  }
+
+  function jumpTo(index) {
+    var s = state.session;
+    if (!s) return;
+    s.index = Math.max(0, Math.min(Number(index) || 0, s.ids.length - 1));
+    saveSession();
+    closeDrawer();
+    showPractice();
+  }
+
+  function detailHtml(q, fillGrade) {
+    var html = '';
+    if (q.type === 'choice') {
+      html += '<div class="opts" role="radiogroup" aria-label="选项">';
+      q.options.forEach(function (text, i) {
+        var cls = 'opt';
+        var mark = '';
+        if (state.graded) {
+          if (i === q.answer) { cls += ' correct'; mark = icon('i-check'); }
+          else if (i === state.selected) { cls += ' wrong'; mark = icon('i-x'); }
+          else { cls += ' dim'; }
+        } else if (i === state.selected) {
+          cls += ' selected';
+        }
+        html += '<button type="button" class="' + cls + '" data-opt="' + i + '" aria-pressed="' + (state.selected === i) + '"' + (state.graded ? ' disabled' : '') + '>';
+        html += '<span class="key">' + 'ABCD'[i] + '</span>';
+        html += '<span class="opt-text">' + esc(text) + '</span>';
+        html += '<span class="mark">' + mark + '</span>';
+        html += '</button>';
+      });
+      html += '</div>';
+      return html;
+    }
+
+    if (q.type === 'tf') {
+      html += '<div class="tf-row">';
+      html += '<button type="button" class="tf-btn' + tfClass(true) + '" data-tf="true"' + (state.graded ? ' disabled' : '') + '><span class="big">√</span>正确</button>';
+      html += '<button type="button" class="tf-btn' + tfClass(false) + '" data-tf="false"' + (state.graded ? ' disabled' : '') + '><span class="big">×</span>错误</button>';
+      html += '</div>';
+      return html;
+    }
+
+    if (q.type === 'fill') {
+      html += '<div class="fill-stem">';
+      q.segments.forEach(function (seg, i) {
+        html += '<span>' + esc(seg) + '</span>';
+        if (i < q.blanks.length) {
+          var b = q.blanks[i];
+          var val = state.fillValues[i] != null ? state.fillValues[i] : '';
+          var cls = 'blank-input';
+          if (state.graded && fillGrade) {
+            cls += fillGrade.blanks[i] && fillGrade.blanks[i].ok ? ' ok' : ' bad';
+          }
+          var width = Math.max(4, Math.min(14, (b.canonical.length || 2) + 2));
+          html += '<input class="' + cls + '" data-blank="' + i + '" value="' + esc(val) + '" style="width:' + width + 'em"'
+            + (state.graded ? ' disabled' : '')
+            + ' placeholder="填空" autocomplete="off" spellcheck="false" aria-label="第 ' + (i + 1) + ' 空">';
+        }
+      });
+      html += '</div>';
+      html += '<div class="fill-tools">';
+      if (!state.graded) {
+        html += '<button class="btn primary" data-action="fill-submit">提交答案</button>';
+        html += '<span class="sym-hint">不确定符号时可点下方按钮插入</span>';
+      }
+      html += '</div>';
+      if (!state.graded) {
+        html += '<div class="sym-bar" aria-label="插入符号">';
+        ['ω', 'φ', 'μ', '°', '±', 'π', '∶', '~', '#'].forEach(function (sym) {
+          html += '<button type="button" data-sym="' + esc(sym) + '" aria-label="插入 ' + esc(sym) + '">' + esc(sym) + '</button>';
+        });
+        html += '</div>';
+      }
+      return html;
+    }
+
+    // 简答题
+    html += '<div class="short-wrap">';
+    html += '<textarea class="short-note" data-note placeholder="写下你的作答要点（选填）"' + (state.graded ? ' disabled' : '') + '>' + esc(state.shortNote) + '</textarea>';
+    html += '<div class="short-tools">';
+    html += '<button class="btn ghost" data-action="show-answer">' + icon('i-book') + ' ' + (state.showAnswer ? '收起参考答案' : '对照参考答案') + '</button>';
+    html += '</div>';
+    if (state.showAnswer) {
+      html += '<div class="ref-answer"><b>参考答案</b>' + esc(q.answer) + '</div>';
+    }
+    if (!state.graded) {
+      html += '<div class="self-rate"><span>自评：</span>';
+      html += '<button class="btn ok sm" data-rate="mastered">' + icon('i-check') + ' 已掌握</button>';
+      html += '<button class="btn warn sm" data-rate="review">' + icon('i-x') + ' 还需复习</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function tfClass(value) {
+    if (state.selected === null || state.selected === undefined) return '';
+    if (state.selected !== value) return '';
+    if (state.graded) return value === currentQ().answer ? ' correct' : ' wrong';
+    return ' selected';
+  }
+
+  function feedbackHtml(q) {
+    if (!state.graded) return '';
+    var r = state.session.results[q.id];
+    if (!r) return '';
+
+    if (q.type === 'short') {
+      var srec = state.db.progress[q.id] || {};
+      if (state.rated === 'mastered') {
+        var masterTitle = srec.firstCorrect === false ? '已订正：已掌握' : '已记录：已掌握';
+        var masterSub = srec.firstCorrect === false ? '此前「还需复习」已记录，本次已订正。' : '继续保持，进入下一题。';
+        return '<div class="feedback ok" role="status"><div class="fb-title">' + icon('i-check') + ' ' + masterTitle + '</div><p>' + masterSub + '</p></div>';
+      }
+      return '<div class="feedback bad" role="status"><div class="fb-title">' + icon('i-x') + ' 已记录：还需复习</div><p>已加入错题本。可以对照参考答案重新作答，再自评一次。</p>'
+        + '<button class="btn ghost sm" data-action="retry">' + icon('i-refresh') + ' 重新作答</button></div>';
+    }
+
+    if (r.last) {
+      var rec = state.db.progress[q.id] || {};
+      var okText;
+      var okSub;
+      if (rec.firstCorrect === false || r.first === false) {
+        okText = '订正正确';
+        okSub = '此前答错已记录，本次已订正。';
+      } else if (rec.attempts === 1) {
+        okText = '回答正确';
+        okSub = '首次答对，保持节奏。';
+      } else {
+        okText = '回答正确';
+        okSub = '继续保持。';
+      }
+      return '<div class="feedback ok" role="status"><div class="fb-title">' + icon('i-check') + ' ' + okText + '</div><p>' + okSub + '</p></div>';
+    }
+
+    var detail = '';
+    if (q.type === 'fill') {
+      var g = E.gradeFill(q, state.fillValues);
+      detail = '<div>' + g.blanks.map(function (b, i) {
+        var entered = b.ok ? '' : (b.value && String(b.value).trim() ? '（你填：' + esc(b.value) + '）' : '（未填）');
+        return '<span class="blank-res ' + (b.ok ? 'ok' : 'bad') + '">第 ' + (i + 1) + ' 空 ' + (b.ok ? '✓' : '✗') + ' ' + esc(b.canonical) + entered + '</span>';
+      }).join('') + '</div>';
+    }
+
+    return '<div class="feedback bad" role="status">'
+      + '<div class="fb-title">' + icon('i-x') + ' 答错了</div>'
+      + '<div class="ans-line">正确答案：<b>' + esc(E.expectedText(q)) + '</b></div>'
+      + detail
+      + '<button class="btn ghost sm" data-action="retry">' + icon('i-refresh') + ' 重做本题</button>'
+      + '</div>';
+  }
+
+  function renderPractice(item) {
+    var s = state.session;
+    var q = item.q;
+    var ch = item.chapter;
+    var total = s.ids.length;
+    var index = s.index;
+    var chapterLabel = ch ? '第 ' + ch.no + ' 章' : '错题本';
+    var fillGrade = (q.type === 'fill' && state.graded) ? E.gradeFill(q, state.fillValues) : null;
+
+    var html = '<div class="practice-shell">';
+    html += '<div class="practice-head">';
+    html += '<div class="qmeta"><span class="chip">' + esc(chapterLabel) + '</span>';
+    html += '<span class="chip ' + TYPE_CHIP[q.type] + '">' + LABEL[q.type] + '</span>';
+    html += '<span class="chip plain">第 ' + q.no + ' 题</span></div>';
+    html += '<span class="qno">' + (index + 1) + ' / ' + total + '</span>';
+    html += '</div>';
+    html += '<div class="practice-progress"><i style="width:' + Math.round(((index + 1) * 100) / total) + '%"></i></div>';
+
+    html += '<article class="qcard">';
+    if (q.type === 'fill') {
+      html += detailHtml(q, fillGrade);
+    } else {
+      html += '<h2 class="stem">' + esc(q.stem) + '</h2>';
+      html += detailHtml(q, fillGrade);
+    }
+    html += feedbackHtml(q);
+    html += '</article>';
+
+    html += '<div class="practice-actions">';
+    html += '<button class="btn ghost" data-action="prev"' + (index === 0 ? ' disabled' : '') + '>' + icon('i-arrow-left') + ' 上一题</button>';
+    html += '<button class="btn ghost" data-action="drawer">' + icon('i-grid') + ' 导航</button>';
+    html += '<button class="btn primary" data-action="next">' + (index === total - 1 ? '完成本次' : '下一题') + ' ' + icon('i-arrow-right') + '</button>';
+    html += '</div>';
+    html += '</div>';
+
+    $('#view-practice').innerHTML = html;
+  }
+
+  /* ================= 作答 ================= */
+
+  function finishAttempt(q, correct, detail, after) {
+    var s = state.session;
+    var prev = s.results[q.id];
+    if (prev) {
+      prev.attempts = (prev.attempts || 1) + 1;
+      prev.last = !!correct;
+    } else {
+      s.results[q.id] = { first: !!correct, last: !!correct, attempts: 1 };
+    }
+
+    var out = E.record(state.db.progress, q.id, correct);
+    if (after) after(out.rec);
+    if (!correct) {
+      E.addWrong(state.db.wrong, q, Date.now());
+    } else {
+      E.markCorrected(state.db.wrong, q.id);
+    }
+    s.details[q.id] = detail || {};
+    state.graded = true;
+    persist();
+    saveSession();
+    renderPractice(QINDEX[q.id]);
+  }
+
+  function answerChoice(index) {
+    if (state.graded) return;
+    var q = currentQ();
+    if (!q || q.type !== 'choice') return;
+    state.selected = index;
+    var res = E.gradeChoice(q, index);
+    finishAttempt(q, res.correct, { selected: index });
+  }
+
+  function answerTF(value) {
+    if (state.graded) return;
+    var q = currentQ();
+    if (!q || q.type !== 'tf') return;
+    state.selected = value;
+    var res = E.gradeTF(q, value);
+    finishAttempt(q, res.correct, { selected: value });
+  }
+
+  function submitFill() {
+    if (state.graded) return;
+    var q = currentQ();
+    if (!q || q.type !== 'fill') return;
+    var inputs = $$('.blank-input', $('#view-practice'));
+    var values = q.blanks.map(function (b, i) {
+      if (inputs[i]) return inputs[i].value;
+      return state.fillValues[i] != null ? state.fillValues[i] : '';
+    });
+    var allEmpty = values.every(function (v) { return !String(v).trim(); });
+    if (allEmpty) { toast('请先填写答案'); return; }
+    values = values.map(function (v) { return String(v).trim(); });
+    state.fillValues = values;
+    var res = E.gradeFill(q, values);
+    finishAttempt(q, res.correct, { values: values });
+  }
+
+  function rateShort(value) {
+    if (state.graded) return;
+    var q = currentQ();
+    if (!q || q.type !== 'short') return;
+    state.rated = value;
+    var correct = value === 'mastered';
+    finishAttempt(q, correct, {
+      note: state.shortNote,
+      showAnswer: state.showAnswer,
+      rating: value
+    }, function (rec) {
+      rec.selfRating = value;
+    });
+    persist();
+  }
+
+  function retryQuestion() {
+    var item = currentItem();
+    if (!item) return;
+    var q = item.q;
+    state.graded = false;
+    state.selected = null;
+    state.fillValues = [];
+    state.rated = null;
+    state.showAnswer = false;
+    state.session.details[q.id] = q.type === 'short' ? { note: state.shortNote } : {};
+    saveSession();
+    renderPractice(item);
+  }
+
+  function toggleAnswer() {
+    state.showAnswer = !state.showAnswer;
+    var q = currentQ();
+    if (q) {
+      var s = state.session;
+      s.details[q.id] = s.details[q.id] || {};
+      s.details[q.id].showAnswer = state.showAnswer;
+      saveSession();
+    }
+    var item = currentItem();
+    if (item) renderPractice(item);
+  }
+
+  function insertSymbol(sym) {
+    var input = state.lastFillInput;
+    if (!input || !document.body.contains(input) || input.disabled) {
+      input = $('.blank-input', $('#view-practice'));
+    }
+    if (!input) return;
+    var start = input.selectionStart != null ? input.selectionStart : input.value.length;
+    var end = input.selectionEnd != null ? input.selectionEnd : start;
+    input.value = input.value.slice(0, start) + sym + input.value.slice(end);
+    var pos = start + sym.length;
+    input.focus();
+    try { input.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+    state.fillValues[Number(input.dataset.blank)] = input.value;
+  }
+
+  /* ================= 小结 ================= */
+
+  function renderSummary() {
+    var s = state.session;
+    var sum = E.sessionSummary(s);
+    var ch = s.chapterId ? chapterById(s.chapterId) : null;
+    var acc = sum.accuracy == null ? 0 : sum.accuracy;
+    var circumference = 2 * Math.PI * 52;
+    var offset = circumference * (1 - acc / 100);
+    var minutes = Math.max(1, Math.round((Date.now() - (s.startedAt || Date.now())) / 60000));
+    var typeLabel = s.type === 'wrong' ? '错题重练' : (s.type === 'all' ? '综合练习' : LABEL[s.type]);
+    var ringColor = acc >= 80 ? '#0f766e' : (acc >= 60 ? '#d97706' : '#b91c1c');
+
+    var html = '<div class="summary-hero">';
+    html += '<div class="score-ring"><svg viewBox="0 0 120 120" aria-hidden="true">';
+    html += '<circle class="ring-bg" cx="60" cy="60" r="52"/>';
+    html += '<circle class="ring-fg" cx="60" cy="60" r="52" style="stroke:' + ringColor + '" stroke-dasharray="' + circumference.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/>';
+    html += '</svg><div class="ring-label"><b>' + acc + '%</b><span>首次正确</span></div></div>';
+    html += '<div class="score-meta"><h2>本次练习完成</h2>';
+    html += '<p>' + (ch ? '第 ' + ch.no + ' 章 · ' : '') + typeLabel + ' · 完成 ' + sum.done + '/' + sum.total + ' 题 · 用时约 ' + minutes + ' 分钟</p>';
+    html += '<div class="score-tags"><span class="badge ok">首次答对 ' + sum.firstOk + '</span>';
+    if (sum.corrected.length) html += '<span class="badge ok">已订正 ' + sum.corrected.length + '</span>';
+    if (sum.pending.length) html += '<span class="badge warn">待订正 ' + sum.pending.length + '</span>';
+    html += '</div></div></div>';
+
+    html += '<div class="stat-grid">';
+    html += '<div class="stat"><b>' + sum.done + '/' + sum.total + '</b><span>完成题数</span></div>';
+    html += '<div class="stat"><b>' + sum.firstOk + '</b><span>首次答对</span></div>';
+    html += '<div class="stat"><b>' + sum.firstBad + '</b><span>首次答错</span></div>';
+    html += '</div>';
+
+    if (sum.firstBad) {
+      html += '<div class="summary-section"><h3>本次错题</h3>';
+      s.ids.forEach(function (id, i) {
+        var r = s.results[id];
+        if (!r || r.first) return;
+        var item = QINDEX[id];
+        if (!item) return;
+        var text = item.q.stem.length > 70 ? item.q.stem.slice(0, 70) + '…' : item.q.stem;
+        html += '<div class="sum-item"><span class="num">' + (i + 1) + '</span><span class="txt">' + esc(text);
+        html += '<small>' + LABEL[item.type] + ' · ' + (r.last ? '已订正' : '待订正') + '</small></span>';
+        html += '<span class="badge ' + (r.last ? 'ok' : 'warn') + '">' + (r.last ? '已订正' : '待订正') + '</span></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<div class="summary-actions">';
+    if (sum.pending.length) {
+      html += '<button class="btn primary" data-action="redo-pending">' + icon('i-refresh') + ' 重做待订正（' + sum.pending.length + '）</button>';
+    }
+    html += '<button class="btn ghost" data-action="retry-session">' + icon('i-refresh') + ' 再练一遍</button>';
+    html += '<button class="btn ghost" data-action="back-chapter">' + icon('i-arrow-left') + ' ' + (s.back === '#/wrong' ? '返回错题本' : '返回章节') + '</button>';
+    html += '</div>';
+
+    $('#view-summary').innerHTML = html;
+  }
+
+  /* ================= 错题本 ================= */
+
+  function wrongItems() {
+    var list = Object.keys(state.db.wrong).map(function (id) { return QINDEX[id]; }).filter(Boolean);
+    list = list.filter(function (item) {
+      if (state.filters.chapter !== 'all' && item.chapter.id !== state.filters.chapter) return false;
+      if (state.filters.type !== 'all' && item.type !== state.filters.type) return false;
+      return true;
+    });
+    list.sort(function (a, b) {
+      var wa = state.db.wrong[a.q.id] || {};
+      var wb = state.db.wrong[b.q.id] || {};
+      return (wb.lastAt || 0) - (wa.lastAt || 0);
+    });
+    return list;
+  }
+
+  function renderWrong() {
+    var allIds = Object.keys(state.db.wrong);
+    var corrected = allIds.filter(function (id) { return state.db.wrong[id].corrected; }).length;
+    var list = wrongItems();
+
+    var html = '<div class="wrap">';
+    html += '<div class="wrong-head"><div><h1>错题本</h1><p>共 ' + allIds.length + ' 题 · 已订正 ' + corrected + ' 题 · 答错自动收录</p></div>';
+    html += '<button class="btn primary" data-action="practice-wrong"' + (list.length ? '' : ' disabled') + '>' + icon('i-pen') + ' 练全部错题</button></div>';
+
+    html += '<div class="filter-row">';
+    html += '<button class="chip-btn' + (state.filters.chapter === 'all' ? ' on' : '') + '" data-filter-chapter="all">全部章节</button>';
+    CHAPTERS.forEach(function (ch) {
+      html += '<button class="chip-btn' + (state.filters.chapter === ch.id ? ' on' : '') + '" data-filter-chapter="' + ch.id + '">第 ' + ch.no + ' 章</button>';
+    });
+    html += '</div>';
+
+    html += '<div class="filter-row" style="margin-top:0">';
+    html += '<button class="chip-btn' + (state.filters.type === 'all' ? ' on' : '') + '" data-filter-type="all">全部题型</button>';
+    TYPES.forEach(function (t) {
+      html += '<button class="chip-btn' + (state.filters.type === t ? ' on' : '') + '" data-filter-type="' + t + '">' + LABEL[t] + '</button>';
+    });
+    html += '</div>';
+
+    if (!allIds.length) {
+      html += '<div class="empty"><b>错题本是空的</b><p>答错的题会自动收进来，订正后仍保留记录，可手动移出。</p>';
+      html += '<button class="btn primary" data-chapter="ch1">去练习</button></div>';
+    } else if (!list.length) {
+      html += '<div class="empty"><b>没有符合筛选的错题</b><p>换一个章节或题型试试。</p></div>';
+    } else {
+      list.forEach(function (item) {
+        var w = state.db.wrong[item.q.id] || {};
+        var text = item.q.stem.length > 78 ? item.q.stem.slice(0, 78) + '…' : item.q.stem;
+        html += '<div class="wrong-item">';
+        html += '<div class="wi-top"><span class="chip">第 ' + item.chapter.no + ' 章</span>';
+        html += '<span class="chip ' + TYPE_CHIP[item.type] + '">' + LABEL[item.type] + '</span>';
+        html += '<span class="badge ' + (w.corrected ? 'ok' : 'warn') + '">' + (w.corrected ? '已订正' : '待订正') + '</span>';
+        html += '<span class="wi-count">错 ' + (w.wrongCount || 1) + ' 次</span></div>';
+        html += '<p class="wi-stem">' + esc(text) + '</p>';
+        html += '<div class="wi-actions">';
+        html += '<button class="btn ghost sm" data-practice-one="' + item.q.id + '">' + icon('i-pen') + ' 练这题</button>';
+        html += '<button class="btn ghost sm" data-remove-wrong="' + item.q.id + '">' + icon('i-trash') + ' 移出</button>';
+        html += '</div></div>';
+      });
+    }
+
+    html += '<div class="summary-actions">';
+    if (allIds.length) {
+      html += '<button class="btn danger" data-action="clear-wrong">' + icon('i-trash') + ' 清空错题本</button>';
+    }
+    html += '<button class="btn ghost" data-action="back">' + icon('i-arrow-left') + ' 返回首页</button>';
+    html += '</div></div>';
+
+    $('#view-wrong').innerHTML = html;
+  }
+
+  /* ================= 抽屉与帮助 ================= */
+
+  function renderNavGrid() {
+    var s = state.session;
+    if (!s) return;
+    var html = s.ids.map(function (id, i) {
+      var r = s.results[id];
+      var cls = 'nav-btn';
+      if (i === s.index) cls += ' current';
+      else if (r) cls += r.last ? ' ok' : ' bad';
+      return '<button class="' + cls + '" data-jump="' + i + '" aria-label="第 ' + (i + 1) + ' 题">' + (i + 1) + '</button>';
+    }).join('');
+    $('#nav-grid').innerHTML = html;
+  }
+
+  function openDrawer() {
+    renderNavGrid();
+    var root = $('#drawer-root');
+    root.classList.add('open');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    var root = $('#drawer-root');
+    if (!root) return;
+    root.classList.remove('open');
+    root.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function setHelp(open) {
+    var modal = $('#help-modal');
+    modal.classList.toggle('open', open);
+    modal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  /* ================= 事件 ================= */
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest(
+      '[data-action],[data-opt],[data-tf],[data-jump],[data-chapter],[data-type],[data-start],' +
+      '[data-order],[data-nav],[data-practice-one],[data-remove-wrong],[data-filter-chapter],' +
+      '[data-filter-type],[data-sym],[data-rate]'
+    );
+    if (!el) return;
+    var d = el.dataset;
+
+    if (d.opt != null) { answerChoice(Number(d.opt)); return; }
+    if (d.tf != null) { answerTF(d.tf === 'true'); return; }
+    if (d.jump != null) { jumpTo(Number(d.jump)); return; }
+    if (d.rate) { rateShort(d.rate); return; }
+    if (d.sym) { insertSymbol(d.sym); return; }
+
+    if (d.chapter) { go('#/chapter/' + d.chapter); return; }
+    if (d.type) { startSession(state.chapterId, d.type); return; }
+    if (d.start === 'all') { startSession(state.chapterId, 'all'); return; }
+
+    if (d.order) {
+      state.db.settings.order = d.order === 'random' ? 'random' : 'seq';
+      persist();
+      var ch = chapterById(state.chapterId);
+      if (ch) renderChapter(ch);
+      return;
+    }
+
+    if (d.nav === 'wrong') {
+      state.filters = { chapter: 'all', type: 'all' };
+      go('#/wrong');
+      return;
+    }
+
+    if (d.practiceOne) {
+      startSession(null, 'wrong', { ids: [d.practiceOne], back: '#/wrong' });
+      return;
+    }
+
+    if (d.removeWrong) {
+      delete state.db.wrong[d.removeWrong];
+      persist();
+      renderWrong();
+      toast('已移出错题本');
+      return;
+    }
+
+    if (d.filterChapter) {
+      state.filters.chapter = d.filterChapter;
+      renderWrong();
+      return;
+    }
+
+    if (d.filterType) {
+      state.filters.type = d.filterType;
+      renderWrong();
+      return;
+    }
+
+    var action = d.action;
+    if (!action) return;
+
+    switch (action) {
+      case 'back':
+        go(backTarget());
+        break;
+      case 'help':
+        setHelp(true);
+        break;
+      case 'help-close':
+        setHelp(false);
+        break;
+      case 'resume': {
+        var info = resumeInfo();
+        if (info) go(info.hash);
+        break;
+      }
+      case 'next':
+        nextQuestion();
+        break;
+      case 'prev':
+        prevQuestion();
+        break;
+      case 'retry':
+        retryQuestion();
+        break;
+      case 'fill-submit':
+        submitFill();
+        break;
+      case 'show-answer':
+        toggleAnswer();
+        break;
+      case 'drawer':
+        openDrawer();
+        break;
+      case 'drawer-close':
+        closeDrawer();
+        break;
+      case 'wrong-chapter':
+        state.filters = { chapter: state.chapterId, type: 'all' };
+        go('#/wrong');
+        break;
+      case 'practice-wrong': {
+        var ids = wrongItems().map(function (item) { return item.q.id; });
+        if (!ids.length) { toast('没有可练习的错题'); break; }
+        startSession(null, 'wrong', { ids: ids, back: '#/wrong' });
+        break;
+      }
+      case 'clear-wrong':
+        if (!Object.keys(state.db.wrong).length) break;
+        if (!window.confirm('确定清空错题本吗？此操作不可恢复。')) break;
+        state.db.wrong = {};
+        persist();
+        renderWrong();
+        toast('错题本已清空');
+        break;
+      case 'redo-pending': {
+        if (!state.session) break;
+        var sum = E.sessionSummary(state.session);
+        if (!sum.pending.length) break;
+        startSession(state.session.chapterId, state.session.type, {
+          ids: sum.pending,
+          back: state.session.back,
+          keepOrder: true
+        });
+        break;
+      }
+      case 'retry-session': {
+        if (!state.session) break;
+        startSession(state.session.chapterId, state.session.type, {
+          ids: state.session.ids,
+          back: state.session.back,
+          keepOrder: true
+        });
+        break;
+      }
+      case 'back-chapter':
+        if (state.session && state.session.back) go(state.session.back);
+        else go('#/home');
+        break;
+      case 'reset-all':
+        if (!window.confirm('确定重置全部练习进度和错题本吗？此操作不可恢复。')) break;
+        S.reset();
+        state.db = { v: 1, progress: {}, wrong: {}, settings: { order: 'seq' }, last: null };
+        state.session = null;
+        clearStoredSession();
+        setHelp(false);
+        go('#/home');
+        toast('已重置全部进度');
+        break;
+      default:
+        break;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('blank-input')) {
+      state.fillValues[Number(t.dataset.blank)] = t.value;
+    } else if (t.classList.contains('short-note')) {
+      state.shortNote = t.value;
+    }
+  });
+
+  document.addEventListener('focusin', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('blank-input')) {
+      state.lastFillInput = e.target;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (state.view !== 'practice') return;
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') {
+      if (tag === 'input' && e.key === 'Enter') {
+        e.preventDefault();
+        submitFill();
+      }
+      return;
+    }
+    var q = currentQ();
+    if (!q) return;
+
+    if (e.key === 'Enter') {
+      if (state.graded) nextQuestion();
+      else if (q.type === 'fill') submitFill();
+      return;
+    }
+    if ((e.key === 'r' || e.key === 'R') && state.graded) {
+      retryQuestion();
+      return;
+    }
+    if (!state.graded && q.type === 'choice') {
+      var key = e.key.toUpperCase();
+      if (/^[1-4]$/.test(e.key)) { answerChoice(Number(e.key) - 1); return; }
+      if (/^[A-D]$/.test(key)) { answerChoice('ABCD'.indexOf(key)); }
+    }
+    if (!state.graded && q.type === 'tf') {
+      if (e.key === 't' || e.key === 'T' || e.key === '1') answerTF(true);
+      if (e.key === 'f' || e.key === 'F' || e.key === '2') answerTF(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if ($('#help-modal').classList.contains('open')) setHelp(false);
+      else if ($('#drawer-root').classList.contains('open')) closeDrawer();
+    }
+  });
+
+  window.addEventListener('hashchange', route);
+
+  /* ================= 启动 ================= */
+
+  function init() {
+    state.session = loadStoredSession();
+    if (!location.hash || location.hash === '#') {
+      try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; }
+    }
+    route();
+    if (!state.storageOK) {
+      setTimeout(function () { toast('浏览器存储不可用，本次进度不会保存'); }, 700);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
